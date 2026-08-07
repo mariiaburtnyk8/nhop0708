@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>@font-face{font-family:"Atomic Beers";src:url("./assets/fonts/AtomicBeers-Regular.woff2")format("woff2"),url("./assets/fonts/AtomicBeers-Regular.otf")format("opentype");font-weight:400;font-style:normal;font-display:block;}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merch — National House of Pancakes</title>
+  <meta name="description" content="NHOP merch — wear the pancake pride. Tees, hoodies, caps, mugs, and more from National House of Pancakes, Myrtle Beach." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Fraunces:wght@900&display=swap" />
+
+  <link rel="preload" href="./assets/fonts/AtomicBeers-Regular.woff2" as="font" type="font/woff2" />
+  <link rel="stylesheet" href="./styles/fonts.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+
+<style>
+.merch-hero {
+  background: var(--bg-base);
+  padding: clamp(6rem, 12vw, 10rem) 40px clamp(3rem, 5vw, 5rem);
+}
+.merch-hero__inner { max-width: 1440px; margin: 0 auto; }
+.merch-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 400;
+  color: var(--fg-base);
+  line-height: 1.05;
+  margin: 0 0 1rem;
+  white-space: nowrap;
+}
+.merch-hero__sub {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  color: rgba(57,2,25,0.6);
+  max-width: 480px;
+  line-height: 1.5;
+}
+
+.merch-grid-section {
+  background: var(--bg-base);
+  padding: 0 40px clamp(4rem, 6vw, 6rem);
+}
+.merch-grid-section__inner { max-width: 1440px; margin: 0 auto; }
+.merch-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(1rem, 1.5vw, 1.5rem);
+}
+.merch-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(57,2,25,0.08);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.merch-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(57,2,25,0.12);
+}
+.merch-card__img {
+  aspect-ratio: 1 / 1;
+  background: var(--color-pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.merch-card__img svg { width: 48px; height: 48px; opacity: 0.3; }
+.merch-card__badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(57,2,25,0.8);
+  color: #FFF8E7;
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+}
+.merch-card__info { padding: 0.8rem 1rem 1rem; }
+.merch-card__name {
+  font-family: var(--font-body);
+  font-size: clamp(0.82rem, 1vw, 0.95rem);
+  font-weight: 700;
+  color: var(--fg-base);
+  margin: 0 0 0.2rem;
+}
+.merch-card__price {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: rgba(57,2,25,0.5);
+  margin: 0;
+}
+
+.merch-cta {
+  background: var(--fg-base);
+  color: var(--bg-base);
+  padding: clamp(1.5rem, 2vw, 2rem) 40px;
+  text-align: center;
+}
+.merch-cta__inner { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.merch-cta__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  margin: 0 0 0.6rem;
+  color: #FFF8E7;
+}
+@media (min-width: 641px) {
+  .merch-cta__title { margin-top: 4rem; margin-bottom: 0.5rem; }
+  .merch-cta__text { margin-top: 0; margin-bottom: 0.7rem !important; }
+  .merch-cta__inner { gap: 1rem; }
+  .merch-cta { padding-bottom: 1.5rem; }
+}
+@media (max-width: 640px) {
+  .merch-cta { padding-top: 6rem; }
+  .merch-cta__inner { gap: 0.5rem; }
+}
+.merch-cta__text {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  color: rgba(255,248,231,0.7);
+  margin: 0 auto 0.8rem;
+  max-width: 500px;
+  line-height: 1.5;
+}
+.merch-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44ch;
+  max-width: 100%;
+  background: transparent;
+  color: #FFF8E7;
+  border: 1.5px solid rgba(255,248,231,0.4);
+  border-radius: 999px;
+  padding: 0.85rem 2rem;
+  margin-top: 0;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 140ms;
+}
+.merch-cta__btn:hover { background: rgba(255,248,231,0.1); border-color: rgba(255,248,231,0.7); }
+.merch-cta__br { display: none; }
+@media (max-width: 640px) { .merch-cta__br { display: block; } }
+
+@media (max-width: 768px) {
+  .merch-grid { grid-template-columns: repeat(2, 1fr); }
+  .merch-hero, .merch-grid-section, .merch-cta { padding-left: 24px; padding-right: 24px; }
+  .merch-hero__title { white-space: normal; font-size: clamp(2rem, 8vw, 3rem); }
+}
+</style>
+</head>
+<body>
+
+  <div class="cursor" aria-hidden="true"></div>
+
+  <header class="nav nav--scrolled" id="nav">
+    <div class="container nav__inner">
+      <a href="/" class="nav__logo" aria-label="NHOP home">NHOP</a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="menu.html">
+          <span class="hover-circle" aria-hidden="true"></span>
+          <span class="label-stack">
+            <span class="pill-label">Menu</span>
+            <span class="pill-label-hover" aria-hidden="true">Menu</span>
+          </span>
+        </a>
+        <a href="reserve.html">
+          <span class="hover-circle" aria-hidden="true"></span>
+          <span class="label-stack">
+            <span class="pill-label">Reserve</span>
+            <span class="pill-label-hover" aria-hidden="true">Reserve</span>
+          </span>
+        </a>
+        <a href="about.html">
+          <span class="hover-circle" aria-hidden="true"></span>
+          <span class="label-stack">
+            <span class="pill-label">About Us</span>
+            <span class="pill-label-hover" aria-hidden="true">About Us</span>
+          </span>
+        </a>
+        <a href="merch.html" class="menu-active">
+          <span class="label-stack">
+            <span class="pill-label">Merch</span>
+          </span>
+        </a>
+      </nav>
+      <a href="reserve.html" class="btn">Reserve a table</a>
+      <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div id="bubble-overlay" class="bubble-overlay" aria-hidden="true" role="dialog" aria-label="Navigation">
+    <ul class="bubble-pill-list">
+      <li><a href="index.html"  class="bubble-pill"          ><span class="bubble-pill__label">Home</span></a></li>
+      <li><a href="menu.html"   class="bubble-pill"          ><span class="bubble-pill__label">Menu</span></a></li>
+      <li><a href="reserve.html"class="bubble-pill"          ><span class="bubble-pill__label">Reserve</span></a></li>
+      <li><a href="about.html"  class="bubble-pill"          ><span class="bubble-pill__label">About Us</span></a></li>
+      <li><a href="merch.html"  class="bubble-pill is-active"><span class="bubble-pill__label">Merch</span></a></li>
+    </ul>
+  </div>
+
+  <main>
+
+    <section class="merch-hero">
+      <div class="merch-hero__inner">
+        <h1 class="merch-hero__title">Wear the Pancake Pride</h1>
+        <p class="merch-hero__sub">Rep your favorite Myrtle Beach breakfast spot. Tees, hoodies, caps, and more — all coming soon.</p>
+      </div>
+    </section>
+
+    <section class="merch-grid-section">
+      <div class="merch-grid-section__inner">
+        <div class="merch-grid">
+
+          <div class="merch-card">
+            <div class="merch-card__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div class="merch-card__info"><p class="merch-card__name">NHOP Classic Tee</p><p class="merch-card__price">$28</p></div>
+          </div>
+
+          <div class="merch-card">
+            <div class="merch-card__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div class="merch-card__info"><p class="merch-card__name">Pancake Stack Hoodie</p><p class="merch-card__price">$52</p></div>
+          </div>
+
+          <div class="merch-card">
+            <div class="merch-card__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div class="merch-card__info"><p class="merch-card__name">"Made from Scratch" Cap</p><p class="merch-card__price">$24</p></div>
+          </div>
+
+          <div class="merch-card">
+            <div class="merch-card__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div class="merch-card__info"><p class="merch-card__name">NHOP Coffee Mug</p><p class="merch-card__price">$16</p></div>
+          </div>
+
+          <div class="merch-card">
+            <div class="merch-card__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div class="merch-card__info"><p class="merch-card__name">Syrup Season Tote</p><p class="merch-card__price">$22</p></div>
+          </div>
+
+          <div class="merch-card">
+            <div class="merch-card__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div class="merch-card__info"><p class="merch-card__name">Kids Pancake Tee</p><p class="merch-card__price">$20</p></div>
+          </div>
+
+          <div class="merch-card">
+            <div class="merch-card__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div class="merch-card__info"><p class="merch-card__name">NHOP Dad Hat</p><p class="merch-card__price">$26</p></div>
+          </div>
+
+          <div class="merch-card">
+            <div class="merch-card__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div class="merch-card__info"><p class="merch-card__name">Breakfast Club Crewneck</p><p class="merch-card__price">$48</p></div>
+          </div>
+
+          <div class="merch-card">
+            <div class="merch-card__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div class="merch-card__info"><p class="merch-card__name">Maple Syrup Candle</p><p class="merch-card__price">$18</p></div>
+          </div>
+
+          <div class="merch-card">
+            <div class="merch-card__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+            <div class="merch-card__info"><p class="merch-card__name">NHOP Sticker Pack</p><p class="merch-card__price">$8</p></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="merch-cta">
+      <div class="merch-cta__inner">
+        <h2 class="merch-cta__title">Can't wait? <span class="merch-cta__br"></span>Neither can we.</h2>
+        <p class="merch-cta__text">Our merch drop is coming soon. In the meantime, come grab the real thing — a scratch-made stack at 211&nbsp;N&nbsp;Kings&nbsp;Highway, Myrtle&nbsp;Beach.</p>
+        <a href="reserve.html" class="merch-cta__btn">Reserve your table →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" id="footer">
+
+    <div class="footer__blob">
+      <svg class="footer__blob-svg" viewBox="0 0 1440 460"
+           preserveAspectRatio="none" aria-hidden="true"
+           xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 H1440 V330
+          C1360,440 1280,440 1200,330
+          C1120,440 1040,440  960,330
+          C 880,440  800,440  720,330
+          C 640,440  560,440  480,330
+          C 400,440  320,440  240,330
+          C 160,440   80,440    0,330
+          Z" fill="#390219"/>
+      </svg>
+      <div class="footer__blob-inner container">
+        <h2 class="footer__hours-title">Opening Hours</h2>
+        <div class="footer__hours-row">
+          <div class="footer__hours-item">
+            <span class="footer__hours-label">Every day</span>
+            <p class="footer__hours-time"><b>6</b><sup>AM</sup> &ndash; <b>3:30</b><sup>PM</sup></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer__info">
+      <div class="footer__info-col">
+        <h3 class="footer__info-heading">Location</h3>
+        <p class="footer__info-address">211 N Kings Hwy<br>Myrtle Beach, SC 29577</p>
+        <a href="https://www.google.com/maps/place/national+house+of+pancakes/data=!4m2!3m1!1s0x890069ac291efdf5:0x67f7cff9881bf83c?sa=X&ved=1t:242&ictx=111" target="_blank" rel="noopener" class="footer__visit-link">Visit us ↗</a>
+      </div>
+      <div class="footer__info-col footer__info-col--center">
+        <h3 class="footer__info-heading">About Us</h3>
+        <p class="footer__info-text">Myrtle Beach's most-loved breakfast spot — hand-flipped stacks, bottomless syrup, and 36 000 Google fans who always come back for seconds.</p>
+        <div class="footer__socials">
+          <a href="https://www.instagram.com/national_house_of_pancakes" class="footer__social-btn" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@ilovenhop" class="footer__social-btn" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.05a8.27 8.27 0 004.83 1.54V7.14a4.85 4.85 0 01-1.07-.45z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__info-col footer__info-col--right">
+        <h3 class="footer__info-heading">Contact Us</h3>
+        <div class="footer__contact-details">
+          <a href="tel:+18434486149"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="display:inline;vertical-align:-0.12em;margin-right:0.18em"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.39 19a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (843) 448-6149</a>
+          <a href="mailto:hello@houseofpancakes.net"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="display:inline;vertical-align:-0.12em;margin-right:0.18em"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> hello@houseofpancakes.net</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <span class="footer__bottom-copy">All Rights Reserved · National House of Pancakes 2026</span>
+      <span class="footer__bottom-legal">
+        <a href="privacy-policy.html" class="footer__bottom-link">Privacy Policy</a>
+        <a href="terms.html" class="footer__bottom-link">Terms &amp; Conditions</a>
+      </span>
+    </div>
+
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="./scripts/main.js"></script>
+  <script>
+    var nav = document.getElementById('nav');
+    if (nav) nav.classList.add('nav--scrolled');
+    window.addEventListener('scroll', function() { nav.classList.add('nav--scrolled'); }, { passive: true });
+  </script>
+</body>
+</html>

@@ -1,0 +1,2543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>@font-face{font-family:"Atomic Beers";src:url("./assets/fonts/AtomicBeers-Regular.woff2")format("woff2"),url("./assets/fonts/AtomicBeers-Regular.otf")format("opentype");font-weight:400;font-style:normal;font-display:block;}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff">
+  <title>About Us — National House of Pancakes</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Fraunces:wght@900&display=swap" />
+  <link rel="preload" href="./assets/fonts/AtomicBeers-Regular.woff2" as="font" type="font/woff2" />
+  <link rel="stylesheet" href="./styles/fonts.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+
+<style>
+/* ══ Page-level scroll containment — prevents horizontal drag on mobile ══ */
+html { overscroll-behavior: none; }
+body { touch-action: pan-y; overscroll-behavior-x: none; }
+
+/* ══ PALETTE — Burgundy · Pink · Cream ══ */
+:root {
+  --color-burgundy: #390219;
+  --color-cream:    #FFF8E7;
+  --color-pink:     #FFA5D7;
+  --bg-base:        #FFF8E7;
+  --bg-dark:        #390219;
+  --bg-accent:      #FFA5D7;
+  --fg-base:        #390219;
+  --fg-on-dark:     #FFF8E7;
+  --fg-muted:       rgba(57,2,25,0.55);
+  --cta-bg-hover:   #5a0a28;
+  --font-display:   "Atomic Beers","Fraunces",Georgia,serif;
+  --font-body:      "Satoshi","Inter",system-ui,sans-serif;
+}
+
+/* ══ FOOTER OVERRIDES — burgundy bg, pink text, seamless transition from the section above ══ */
+.footer { background: #390219 !important; color: #FFA5D7 !important; }
+.footer__blob-svg path { fill: #D0E4F7 !important; }
+/* Cover the subpixel burgundy seam between the blue .vu section and the burgundy
+   footer with a thin blue strip over the blob's straight top edge (the scalloped
+   bottom of the blob is untouched, so its burgundy transition still shows). */
+.footer__blob { position: relative; }
+.footer__blob::before {
+  content: ""; position: absolute; top: -3px; left: 0; right: 0; height: 6px;
+  background: #D0E4F7; z-index: 0; pointer-events: none;
+}
+.footer__hours-title { color: #390219 !important; }
+.footer__hours-time { color: #390219 !important; }
+.footer__hours-label { color: rgba(57,2,25,0.60) !important; }
+.footer__hours-sep { background: rgba(57,2,25,0.20) !important; }
+.footer__info-heading { color: #FFA5D7 !important; border-bottom-color: rgba(255,165,215,0.30) !important; }
+.footer__info-address, .footer__info-text { color: rgba(255,165,215,0.80) !important; opacity: 1; }
+.footer__visit-link, .footer__contact-details a { color: #FFA5D7 !important; }
+.footer__info-col--center { border-color: rgba(255,165,215,0.22) !important; }
+.footer__social-btn { border-color: rgba(255,165,215,0.40) !important; color: #FFA5D7 !important; }
+.footer__social-btn:hover { background: #FFA5D7 !important; color: #390219 !important; border-color: #FFA5D7 !important; }
+.footer__bottom { border-top-color: rgba(255,165,215,0.22) !important; color: rgba(255,165,215,0.55) !important; }
+
+/* ══ NAV OVERRIDE ══ */
+#nav {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 600 !important;
+  background: transparent !important;
+}
+#nav.nav--on-dark .btn {
+  background: #FFF8E7 !important;
+  color: #390219 !important;
+}
+#nav.nav--on-dark .btn:hover {
+  background: rgba(255,248,231,0.88) !important;
+}
+#nav .nav__logo {
+  color: var(--fg-base) !important;
+  background: rgba(255,248,231,0.92) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  padding: 0.5rem 1.25rem !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 12px rgba(57,2,25,0.10) !important;
+}
+#nav .nav__links {
+  background: rgba(255,248,231,0.92) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: 0 2px 12px rgba(57,2,25,0.10) !important;
+}
+#nav .nav__links a {
+  color: #390219 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+#nav .nav__links a.about-active {
+  background: #390219 !important;
+  color: #FFF8E7 !important;
+  pointer-events: none;
+}
+#nav .nav__links a:not(.about-active):hover {
+  background: transparent !important;
+}
+
+/* ══ BASE ══ */
+html { scroll-behavior: smooth; }
+body { background: var(--bg-base); margin: 0; font-family: var(--font-body); }
+
+/* ══════════════════════════════
+   1. SCROLL-STORY  (SVZ-style)
+══════════════════════════════ */
+.scroll-story {
+  height: 450vh;
+  background: var(--bg-dark);
+  position: relative;
+}
+.ss-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: clip; /* clips photo overflow without creating containing block for fixed children */
+}
+.ss-photo {
+  position: absolute;
+  width: clamp(280px, 28vw, 480px);
+  height: clamp(360px, 36vw, 620px);
+  border-radius: 20px;
+  overflow: hidden;
+  will-change: transform, opacity;
+  pointer-events: none;
+  z-index: 1;
+}
+.ss-photo--1 { left: -2vw;  bottom: 0; }
+.ss-photo--2 { right: -2vw; bottom: 4vh; }
+.ss-photo--3 { left: 2vw; bottom: 2vh; }
+.ss-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ss-photo::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(86,10,12,0.50);
+}
+.ss-text {
+  position: relative;
+  z-index: 2;
+  width: min(1020px, 78vw);
+  padding: 1.5rem 0;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+.ss-para {
+  font-family: var(--font-body);
+  font-size: 2.5rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  text-align: justify;
+  margin: 0;
+}
+.ss-w { display: inline; color: rgba(240,238,233,0.88); will-change: opacity; font-weight: 500; font-family: var(--font-body); font-size: inherit; }
+.ss-w.key { position: relative; color: var(--color-pink) !important; font-weight: 500 !important; font-family: var(--font-body) !important; font-size: inherit !important; background: none !important; background-color: transparent !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; text-decoration: none !important; }
+.ss-keys {
+  /* always a fixed overlay — now lives outside ss-pin, no clipping risk */
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: clamp(0.2rem, 0.5vh, 0.6rem);
+  opacity: 0; pointer-events: none;
+  z-index: 50;
+}
+.ss-keys--fixed {
+  /* JS adds this class to activate the centered overlay */
+  opacity: 1;
+}
+.ss-eyebrow {
+  /* Completely independent fixed label — never inside ss-keys flex */
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(57, 2, 25, 0.6);
+  margin: 0;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 51;
+  transition: opacity 0.5s ease;
+}
+.ss-key {
+  font-family: var(--font-body);
+  /* min(5.5vw, 14vh) ensures all 4 words always fit regardless of viewport height */
+  font-size: clamp(2rem, min(5.5vw, 14vh), 5.2rem);
+  font-weight: 700;
+  color: var(--color-pink);
+  line-height: 1.0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.35s ease;
+}
+
+/* ══════════════════════════════
+   2. STORY
+══════════════════════════════ */
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 80vh;
+  background: var(--bg-base);
+}
+.story__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(3rem, 7vw, 6rem) clamp(2rem, 5vw, 5rem);
+  gap: 1.8rem;
+}
+.story__big-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  line-height: 1.0;
+  color: var(--fg-base);
+  margin: 0;
+}
+.story__big-title em {
+  font-style: normal;
+  color: var(--fg-base);
+  -webkit-text-stroke: 2px var(--fg-base);
+  color: transparent;
+}
+.story__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.story__body p {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.7;
+  color: rgba(134,21,25,0.72);
+  margin: 0;
+  max-width: 48ch;
+}
+.story__photo {
+  position: relative;
+  overflow: hidden;
+}
+.story__photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ══════════════════════════════
+   3. VALUES  (scattered card deck)
+══════════════════════════════ */
+/*
+  SCROLL TRAVEL KNOB — change --values-travel to adjust how far the user
+  scrolls through the values section (words → waffle CTA).
+  40vh = ~320px at 800px viewport → smooth scroll-driven animation, no "hung" feeling.
+*/
+:root { --values-travel: 12vh; }
+
+/* Desktop: the values block is held on screen by FIXED elements (words/cards/button),
+   so the in-flow section doesn't need to be a full viewport tall. A shorter section
+   means the footer arrives ~45vh sooner — kills the "scrolling but nothing happens"
+   stretch. Mobile keeps its own heights below. */
+@media (min-width: 861px) {
+  .values-outer { height: 68vh !important; }
+}
+
+.values-outer {
+  height: calc(100vh + var(--values-travel)); /* sticky 100vh + travel */
+  position: relative;
+  z-index: 10;
+}
+.values {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  box-sizing: border-box;
+  background: transparent;
+  overflow: hidden;
+}
+.values__eyebrow {
+  display: none; /* replaced by ss-eyebrow */
+}
+
+/* ── BounceCards deck container ── */
+.value-deck {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 51;
+}
+
+/* ── Individual photo card ── */
+.bc-card {
+  position: absolute;
+  width: clamp(155px, 13vw, 205px);
+  aspect-ratio: 1;
+  border: 4px solid #FFF8E7;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 10px 36px rgba(57,2,25,0.30), 0 2px 8px rgba(0,0,0,0.15);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.bc-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .bc-card {
+    width: clamp(85px, 22vw, 105px);
+    border-radius: 16px;
+    border-width: 3px;
+  }
+}
+
+/* ══════════════════════════════
+   FLOWING MENU — #ssk-hover overlay strips on hover, desktop only
+   ss-keys--interactive class added by JS when in sub-phase A
+══════════════════════════════ */
+
+/* ssk-hover: fixed overlay, hidden until sub-phase A activates it */
+#ssk-hover {
+  display: none !important; /* marquee strips removed */
+}
+
+@media (min-width: 861px) {
+  /* Interactive mode: pointer-events on each word, extended hit area via ::before */
+  .ss-keys--interactive .ss-key {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .ss-keys--interactive .ss-key::before {
+    content: '';
+    position: absolute;
+    left: -50vw;
+    right: -50vw;
+    top: -14px;
+    bottom: -14px;
+  }
+
+  /* Clip: fixed to the word's row — overflow:hidden keeps strip inside its own bounds */
+  .ssk-clip {
+    position: absolute;
+    left: 0; right: 0;
+    overflow: hidden;
+    /* top + height set by JS to match each word's row */
+  }
+  /* Strip: fills clip exactly; GSAP slides it in/out via translateY */
+  .ssk-strip {
+    position: absolute;
+    inset: 0;
+    background: #390219;
+    transform: translateY(105%);
+    will-change: transform;
+  }
+  .ssk-strip-inner {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 2.5vw, 2.8rem);
+    padding: 0 clamp(1rem, 2vw, 2rem);
+    height: 100%;
+    white-space: nowrap;
+    will-change: transform;
+  }
+  @keyframes skmLeft  { from { transform: translateX(0);    } to { transform: translateX(-50%); } }
+  @keyframes skmRight { from { transform: translateX(-50%); } to { transform: translateX(0);    } }
+  .ssk-clip:nth-child(odd)  .ssk-strip-inner { animation: skmLeft  22s linear infinite; }
+  .ssk-clip:nth-child(even) .ssk-strip-inner { animation: skmRight 22s linear infinite; }
+  .ssk-strip-part {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.1rem;
+    flex-shrink: 0;
+  }
+  .ssk-strip-part span {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, min(2vw, 4.5vh), 1.9rem);
+    font-weight: 400;
+    color: #FFF8E7;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .ssk-strip-img {
+    width: clamp(180px, 18vw, 260px);
+    height: clamp(80px, 9vh, 110px);
+    object-fit: cover;
+    border-radius: 999px;
+    flex-shrink: 0;
+    display: block;
+  }
+}
+
+/* ══════════════════════════════
+   MOBILE TAP STRIPS — mirror of desktop hover, touch only
+══════════════════════════════ */
+@media (max-width: 860px) {
+  /* Enable tap on words — override default pointer-events:none */
+  .ss-keys.ss-keys--fixed .ss-key {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  #ssk-hover.is-active { display: block; pointer-events: none; }
+
+  .ssk-clip {
+    position: fixed;
+    left: 0; right: 0;
+    overflow: hidden;
+    z-index: 57;
+    pointer-events: auto;
+  }
+  .ssk-strip {
+    position: absolute;
+    inset: 0;
+    background: #390219;
+    transform: translateY(105%);
+    will-change: transform;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .ssk-strip-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 0 1rem;
+    height: 100%;
+    white-space: nowrap;
+    will-change: transform;
+    flex-shrink: 0;
+  }
+  .ssk-clip:nth-child(odd)  .ssk-strip-inner { animation: skmLeftMob  18s linear infinite; }
+  .ssk-clip:nth-child(even) .ssk-strip-inner { animation: skmRightMob 18s linear infinite; }
+  @keyframes skmLeftMob  { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
+  @keyframes skmRightMob { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  .ssk-strip-part {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+  .ssk-strip-img {
+    width: 72px; height: 44px;
+    object-fit: cover;
+    border-radius: 999px;
+    flex-shrink: 0;
+    display: block;
+  }
+  .ssk-strip-part span {
+    font-size: 0.82rem; font-weight: 500;
+    color: #FFF8E7;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+}
+
+/* ══════════════════════════════
+   4. CONTACT
+══════════════════════════════ */
+.contact {
+  background: var(--bg-base);
+  padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 4vw, 3rem);
+}
+.contact__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.contact__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.contact__logo {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--fg-base);
+  line-height: 1;
+}
+.contact__tagline {
+  font-size: 1rem; font-weight: 500;
+  color: var(--fg-muted);
+  line-height: 1.6;
+  max-width: 30ch;
+}
+.contact__reserve {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-dark);
+  color: var(--fg-on-dark);
+  border-radius: 999px;
+  padding: 0.85rem 1.6rem;
+  font-weight: 800; font-size: 0.85rem;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  text-decoration: none;
+  width: fit-content;
+  border: none; cursor: pointer;
+  transition: background 140ms, transform 100ms;
+}
+.contact__reserve:hover { background: var(--cta-bg-hover); transform: translateY(-2px); }
+
+.contact__block-title {
+  font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--fg-muted);
+  margin-bottom: 1rem;
+}
+.contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.contact__info a,
+.contact__info span {
+  font-size: 0.97rem; font-weight: 600;
+  color: var(--fg-base);
+  text-decoration: none;
+  line-height: 1.5;
+  transition: color 140ms;
+}
+.contact__info a:hover { color: var(--cta-bg-hover); }
+
+.hours-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 1.2rem;
+  align-items: baseline;
+}
+.hours-day {
+  font-size: 0.9rem; font-weight: 700;
+  color: var(--fg-base);
+}
+.hours-time {
+  font-size: 0.9rem; font-weight: 500;
+  color: var(--fg-muted);
+}
+.contact__divider {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: rgba(134,21,25,0.10);
+  margin: 2rem 0 0;
+}
+.contact__copy {
+  font-size: 0.78rem; font-weight: 500;
+  color: var(--fg-muted);
+  grid-column: 1 / -1;
+  padding-top: 1.5rem;
+}
+
+/* ══ ABOUT HERO ══ */
+.about-hero {
+  background: var(--bg-base);
+}
+.about-hero__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(4rem, 7vh, 6rem) clamp(1rem, 3vw, 2.5rem) clamp(1rem, 1.5vh, 1.4rem);
+  height: calc(100vh - 64px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 1vh, 0.9rem);
+}
+.about-hero__headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 6rem);
+  line-height: 1.0;
+  color: var(--fg-base);
+  margin: 0;
+  flex-shrink: 0;
+  text-align: center;
+}
+.about-hero__photo-wrap {
+  flex: 1;
+  min-height: 0;
+  max-height: 56vh;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.about-hero__photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+.about-hero__sub {
+  font-size: clamp(0.78rem, 0.88vw, 0.88rem);
+  font-weight: 700;
+  color: var(--fg-base);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.55;
+  flex-shrink: 0;
+}
+.about-hero__cta {
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-bottom: 0.4rem;
+  margin-top: 1rem;
+}
+.about-hero__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--color-pink);
+  color: var(--fg-base);
+  border-radius: 999px;
+  padding: 0.85rem 2rem;
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 140ms, transform 100ms;
+}
+.about-hero__btn:hover {
+  background: #390219;
+  color: #FFF8E7;
+  transform: translateY(-2px);
+}
+
+/* ══ MOBILE HERO OVERRIDES ══ */
+@media (max-width: 860px) {
+  /* Opening hours closer to the values block: shorter blob, title near its top.
+     Static layout change only — no scroll-relative movement. */
+  .footer__blob { height: clamp(170px, 46vw, 250px) !important; }
+  .footer__blob-inner {
+    justify-content: flex-start !important;
+    padding-top: clamp(10px, 3vw, 18px) !important;
+    height: 78% !important;
+  }
+
+  .about-hero__inner {
+    padding-top: clamp(0.75rem, 2vh, 1.5rem);
+  }
+  .about-hero__headline {
+    font-size: clamp(3.2rem, 11vw, 4.5rem);
+  }
+  .about-hero__right {
+    padding-inline: 0.5rem;
+  }
+  .about-hero__photo-wrap img {
+    object-position: 70% 30%;
+  }
+  .about-hero__sub {
+    text-align: center;
+  }
+  .about-hero__btn {
+    background: var(--bg-base);
+    color: var(--fg-base);
+    border: 1.5px solid var(--fg-base);
+  }
+  .about-hero__btn:hover {
+    background: #390219;
+    color: #FFF8E7;
+    border-color: #390219;
+  }
+}
+
+/* ══ DESKTOP HERO LAYOUT ══ */
+@media (min-width: 861px) {
+  .about-hero__mobile-br { display: none; }
+  .about-hero__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "title right"
+      "photo photo";
+    align-items: start;
+    column-gap: clamp(2rem, 4vw, 5rem);
+    row-gap: clamp(1.5rem, 2.5vh, 2.5rem);
+    /* equal breathing room above (row-gap) and below (padding) the photo */
+    padding-bottom: clamp(1.5rem, 2.5vh, 2.5rem);
+  }
+  .about-hero__headline {
+    grid-area: title;
+    text-align: left;
+    align-self: center;
+    line-height: 1.08;
+  }
+  .about-hero__right {
+    grid-area: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.85rem;
+    align-self: center;
+    width: 100%;
+  }
+  .about-hero__sub {
+    text-align: left;
+    width: 100%;
+    max-width: 44ch;
+  }
+  .about-hero__cta {
+    justify-content: flex-end;
+    width: 100%;
+  }
+  .about-hero__cta .about-hero__btn {
+    width: 44ch;
+    justify-content: center;
+    background: var(--bg-base);
+    color: var(--fg-base);
+    border: 1.5px solid var(--fg-base);
+  }
+  .about-hero__cta .about-hero__btn:hover {
+    background: #390219;
+    color: #FFF8E7;
+    border-color: #390219;
+  }
+  .about-hero__photo-wrap {
+    grid-area: photo;
+    max-height: none;
+    /* fill the grid row completely so no slack space collects under the photo */
+    height: 100%;
+    min-height: 320px;
+  }
+  .vu__content .about-hero__cta { justify-content: flex-start; }
+}
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 860px) {
+  /* scroll-story — taller = slower, smoother scroll-driven animation */
+  .scroll-story { height: 450vh; }
+  .ss-text { max-width: 92vw; }
+  .ss-para {
+    font-size: 1.95rem;
+    line-height: 1.18;
+    letter-spacing: 0;
+  }
+  .ss-key { font-size: clamp(1.6rem, 10vw, 3rem); }
+
+  /* On mobile, .values-outer (z-index:10) overlaps scroll-story via margin-top:-90vh.
+     Without a z-index on .ss-pin, photos render BEHIND the dark .values background
+     and become invisible mid-animation. Fix: raise .ss-pin above values-outer. */
+  .ss-pin { overflow: visible; z-index: 20; }
+
+  /* photos: visible on mobile, smaller, peek from sides */
+  .ss-photo {
+    width: clamp(100px, 36vw, 150px);
+    height: clamp(130px, 48vw, 200px);
+  }
+  /* Photos 2 & 3 start hidden — JS sets their opacity when animating.
+     Prevents flash at default CSS position before JS initialises them. */
+  .ss-photo--2,
+  .ss-photo--3 { opacity: 0; }
+  /* Photo 3 mobile: iOS ignores bottom: X on abs children inside position:sticky once
+     will-change:transform promotes them to compositor layers — the element snaps to top:0.
+     Fix: use explicit top positioning (iOS respects top on compositor layers correctly). */
+  .ss-photo--3 {
+    bottom: auto !important;
+    top: calc(100% - clamp(130px, 48vw, 200px)) !important;
+  }
+
+  /* value cards shown on mobile too — JS handles sizing */
+
+  /* values section — increased travel so cards stay visible longer before waffle.
+     80vh travel (175vh - 100vh) gives ~25vh of card-phase + 55vh of waffle-phase. */
+  .values-outer { height: 130vh; margin-top: -90vh; }
+
+  /* other sections */
+  .story { grid-template-columns: 1fr; }
+  .story__photo { min-height: 55vw; order: -1; }
+  .values__grid { grid-template-columns: repeat(2, 1fr); }
+  .contact__inner { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 540px) {
+  .scroll-story { height: 320vh; }
+  /* 110vh travel (210vh - 100vh): cards visible for ~44vh (40%), waffle transition over 66vh */
+  .values-outer { height: 130vh; margin-top: -90vh; }
+  .ss-para { font-size: 1.48rem; line-height: 1.22; hyphens: auto; -webkit-hyphens: auto; }
+  .ss-key { font-size: clamp(1.48rem, 10vw, 2.8rem); }
+  .ss-dash { display: none; }
+  .values__grid { grid-template-columns: 1fr; }
+
+  /* mobile CTA rows: hide 4-word layout, show single centered rows */
+  #ctaW1, #ctaW2, #ctaW3, #ctaW4 { display: none !important; }
+  .cta-row-mobile-wrap { display: block !important; }
+}
+</style></head>
+<body>
+
+<div class="cursor" aria-hidden="true"></div>
+
+<!-- ══ NAV ══ -->
+<header class="nav nav--scrolled" id="nav">
+  <div class="container nav__inner">
+    <a href="index.html" class="nav__logo" aria-label="NHOP home">NHOP</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="menu.html">
+        <span class="hover-circle" aria-hidden="true"></span>
+        <span class="label-stack">
+          <span class="pill-label">Menu</span>
+          <span class="pill-label-hover" aria-hidden="true">Menu</span>
+        </span>
+      </a>
+      <a href="reserve.html">
+        <span class="hover-circle" aria-hidden="true"></span>
+        <span class="label-stack">
+          <span class="pill-label">Reserve</span>
+          <span class="pill-label-hover" aria-hidden="true">Reserve</span>
+        </span>
+      </a>
+      <a href="about.html" class="about-active">
+        <span class="label-stack">
+          <span class="pill-label">About Us</span>
+        </span>
+      </a>
+        <a href="merch.html">
+          <span class="hover-circle" aria-hidden="true"></span>
+          <span class="label-stack">
+            <span class="pill-label">Merch</span>
+            <span class="pill-label-hover" aria-hidden="true">Merch</span>
+          </span>
+        </a>
+      </nav>
+    <a href="reserve.html" class="btn">Reserve a table</a>
+    <button class="nav__burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ── Mobile Bubble Menu Overlay (hidden on desktop, shown by JS on mobile) ── -->
+<div id="bubble-overlay" class="bubble-overlay" aria-hidden="true" role="dialog" aria-label="Navigation">
+  <ul class="bubble-pill-list">
+    <li><a href="index.html"  class="bubble-pill"           ><span class="bubble-pill__label">Home</span></a></li>
+    <li><a href="menu.html"   class="bubble-pill"           ><span class="bubble-pill__label">Menu</span></a></li>
+    <li><a href="reserve.html"class="bubble-pill"           ><span class="bubble-pill__label">Reserve</span></a></li>
+    <li><a href="about.html"  class="bubble-pill is-active" ><span class="bubble-pill__label">About Us</span></a></li>
+      <li><a href="merch.html"  class="bubble-pill"          ><span class="bubble-pill__label">Merch</span></a></li>
+  </ul>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<!-- ══ 0. ABOUT HERO ══ -->
+<section class="about-hero">
+  <div class="about-hero__inner">
+    <h1 class="about-hero__headline">Pancakes.<br class="about-hero__mobile-br"> People. Love.</h1>
+    <div class="about-hero__photo-wrap">
+      <img src="https://res.cloudinary.com/dksohsy0i/image/upload/v1777842627/hf_20260503_210156_e8f87208-0ed9-40cd-894e-679f23e9d2dc_rwqdmi.png" alt="NHOP — pancakes, people, love" />
+    </div>
+    <div class="about-hero__right">
+      <p class="about-hero__sub">NHOP is Myrtle Beach's favorite breakfast spot, scratch-made pancake stacks, bold Southern flavors like Shrimp &amp; Grits, and a dining room that's been filling tables since day one.</p>
+      <div class="about-hero__cta">
+        <a href="reserve.html" class="about-hero__btn">Your table is waiting →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     1. OUR STORY  (burgundy block — Rare Assembly layout)
+══════════════════════════════ -->
+<section class="os" id="our-story">
+  <style>
+    .os {
+      background: #390219;
+      color: #FFF8E7;
+    }
+    .os__inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(3rem, 5vw, 5rem) 40px;
+    }
+    .os__eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,248,231,0.5);
+      vertical-align: middle;
+      margin-right: clamp(0.4rem, 1vw, 1rem);
+    }
+    .os__hero-wrap {
+      margin-bottom: clamp(2rem, 3vw, 3rem);
+    }
+    .os__hero-photo { display: none; }
+    .os__headline {
+      font-family: var(--font-body);
+      font-size: clamp(1.8rem, 3.8vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin: 0 0 clamp(2rem, 3vw, 3rem);
+      letter-spacing: -0.02em;
+    }
+    .os__headline em { font-style: normal; color: #f5a0c0; }
+
+    .os__bridge {
+      text-align: center;
+      font-family: var(--font-body);
+      font-size: clamp(0.95rem, 1.4vw, 1.3rem);
+      font-weight: 600;
+      color: rgba(255,248,231,0.7);
+      margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    }
+    .os__photo-mid {
+      max-width: 840px;
+      max-height: 380px;
+      margin: 0 auto clamp(1.5rem, 3vw, 2.5rem);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .os__photo-mid img { object-fit: cover; object-position: center 70%; }
+    .os__photo-mid img { width: 100%; display: block; }
+
+    .os__columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    .os__columns--mobile { display: none; }
+    .os__col {
+      font-family: var(--font-body);
+      font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+      line-height: 1.5;
+      color: rgba(255,248,231,0.8);
+    }
+    .vu__text--mobile { display: none; }
+
+    @media (max-width: 640px) {
+      .os { padding-top: clamp(4rem, 8vw, 5rem); }
+      .os__hero-row { flex-direction: column; }
+      .os__hero-photo { display: none; }
+      .os__eyebrow { display: block; margin-bottom: 0.8rem; }
+      .os__headline { font-size: clamp(1.5rem, 7vw, 2rem); }
+      .os__columns--desktop { display: none; }
+      .os__columns--mobile { display: block; }
+      .os__col { font-size: 1rem; }
+      .vu__text { font-size: 1rem; }
+      .vu__text--desktop { display: none; }
+      .vu__text--mobile { display: block; }
+    }
+
+    /* ── WHAT MAKES US DIFFERENT (blue block) ── */
+    .wm { background: #D0E4F7; color: #390219; }
+    .wm__inner { max-width: 1440px; margin: 0 auto; padding: clamp(3rem, 5vw, 5rem) 40px; }
+    .wm__hero-wrap { margin-bottom: clamp(2.5rem, 4vw, 4rem); position: relative; z-index: 1; }
+    .wm__headline-short { display: none; }
+    .wm__eyebrow {
+      font-family: var(--font-body); font-size: 0.78rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.12em; color: rgba(57,2,25,0.45);
+      vertical-align: middle; margin-right: 1rem;
+    }
+    .wm__headline {
+      font-family: var(--font-body); font-size: clamp(1.8rem, 3.8vw, 3.6rem);
+      font-weight: 800; line-height: 1.1; margin: 0; letter-spacing: -0.02em;
+    }
+    .wm__inline-photo { display: none; }
+    .wm__grid {
+      display: flex; justify-content: center; align-items: center;
+      position: relative; height: 440px; margin-bottom: 1rem;
+    }
+    .wm__card {
+      position: absolute;
+      background: var(--color-cream); border-radius: 28px;
+      padding: clamp(1.4rem, 2vw, 1.8rem);
+      width: 270px;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 20px rgba(57,2,25,0.1);
+      overflow: hidden;
+    }
+    .wm__card-icon {
+      display: block; margin-bottom: 0.8rem;
+    }
+    .wm__card-icon img { width: 36px; height: 36px; object-fit: contain; }
+    .wm__card-eyebrow {
+      font-family: var(--font-body); font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em; color: rgba(57,2,25,0.4); margin: 0 0 0.4rem;
+    }
+    .wm__card-title {
+      font-family: var(--font-body); font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+      font-weight: 800; margin: 0 0 0.7rem; color: #390219;
+    }
+    .wm__card-body {
+      font-family: var(--font-body); font-size: 1rem;
+      line-height: 1.55; color: rgba(57,2,25,0.6); margin: 0;
+    }
+
+    /* ── VISIT US (split photo + cream) ── */
+    .vu { background: #D0E4F7; color: #390219; }
+    .vu__inner { max-width: 1440px; margin: 0 auto; padding: clamp(3rem, 5vw, 5rem) 40px; }
+    .vu__split {
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 480px;
+      background: var(--color-cream); border-radius: 24px; overflow: hidden;
+    }
+    .vu__photo { overflow: hidden; }
+    .vu__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vu__content {
+      padding: clamp(2.5rem, 4vw, 4rem);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .vu__eyebrow {
+      font-family: var(--font-body); font-size: 0.78rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.12em; color: rgba(57,2,25,0.45); margin: 0 0 1rem;
+    }
+    .vu__title {
+      font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 400; margin: 0 0 1.2rem; color: #390219; line-height: 1.05;
+    }
+    .vu__text {
+      font-family: var(--font-body); font-size: clamp(0.88rem, 1.1vw, 1rem);
+      line-height: 1.6; color: rgba(57,2,25,0.65); margin: 0 0 2rem;
+    }
+    .vu__btn {
+      display: inline-flex; align-items: center; justify-content: center; align-self: flex-start;
+      background: transparent; color: #390219;
+      border: 1.5px solid #390219;
+      border-radius: 999px; padding: 0.85rem 2.2rem;
+      font-family: var(--font-body); font-weight: 800; font-size: 0.88rem;
+      letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none;
+      transition: background 140ms, color 140ms;
+    }
+    .vu__btn:hover { background: #390219; color: #FFF8E7; }
+
+    @media (max-width: 640px) {
+      .wm { padding-top: clamp(4rem, 8vw, 5rem); }
+      .wm__hero-wrap {
+        position: sticky;
+        top: var(--wm-head-top, 96px);
+        z-index: 2;
+        margin-bottom: 2.5rem;
+        pointer-events: none;
+      }
+      .wm__inner { padding-bottom: 1.25rem; }
+      .wm__eyebrow { display: block; margin-bottom: 0.8rem; }
+      .wm__headline { font-size: clamp(1.5rem, 7vw, 2rem); }
+      .wm__headline-full { display: none; }
+      .wm__headline-short { display: inline; }
+      .wm__inline-photo { display: none; }
+      .wm__grid {
+        height: auto; position: static;
+        display: flex; flex-direction: column; gap: 0;
+      }
+      .wm__grid::after { display: none; }
+      .wm__card {
+        position: sticky !important;
+        transform: none !important;
+        width: 100%; height: auto;
+        box-shadow: 0 -4px 20px rgba(57,2,25,0.1);
+        border: 1px solid rgba(57,2,25,0.06);
+        margin-bottom: 1rem;
+        overflow: visible !important;
+      }
+      .wm__card--0 { top: var(--wm-card-base, 240px); z-index: 3; }
+      .wm__card--1 { top: calc(var(--wm-card-base, 240px) + 55px); z-index: 4; }
+      .wm__card--2 { top: calc(var(--wm-card-base, 240px) + 110px); z-index: 5; }
+      .wm__card--3 { top: calc(var(--wm-card-base, 240px) + 165px); z-index: 6; }
+      .vu__split { grid-template-columns: 1fr; }
+      .vu__content { border-radius: 0 0 16px 16px; padding: 1.5rem 1.2rem; }
+      .vu__title { font-size: clamp(1.5rem, 8vw, 2rem); }
+      .vu__text { font-size: 1rem; }
+      .vu__photo { max-height: 250px; }
+      .vu__photo img { height: 250px; object-fit: cover; }
+      .vu__content .about-hero__cta { justify-content: flex-start; }
+      .vu__content .about-hero__cta .about-hero__btn { width: 100%; justify-content: center; white-space: nowrap; }
+    }
+  </style>
+
+  <div class="os__inner">
+    <div class="os__hero-wrap">
+      <h2 class="os__headline">
+        <span class="os__eyebrow">Our story</span>
+        <span class="os__hero-photo"><img src="https://res.cloudinary.com/dksohsy0i/image/upload/f_auto,q_auto/v1778796823/Crab_omelet_vapzm3.png" alt="Scratch-made breakfast at NHOP Myrtle Beach" loading="lazy" /></span>
+        A <em>Myrtle Beach breakfast tradition</em> for over four decades. Scratch-made pancakes, genuine Southern flavor, and 36,000 fans who keep coming back.
+      </h2>
+    </div>
+
+    <p class="os__bridge">...But let's be honest: that's not the whole story.</p>
+
+    <div class="os__photo-mid">
+      <img src="https://res.cloudinary.com/dksohsy0i/image/upload/f_auto,q_auto/v1780519757/u3379868971_httpss.mj.runyRgZLsUhEAE_remove_white_text_--ar_9_e6324168-69cf-421f-8a52-f4b3f786036c_2_yicqez.png" alt="Scratch-made breakfast — National House of Pancakes, Myrtle Beach SC" loading="lazy" />
+    </div>
+
+    <div class="os__columns os__columns--desktop">
+      <div class="os__col">
+        National House of Pancakes sits on 211 N Kings Highway — right in the heart of the Grand Strand. We've grown from a small family kitchen into one of the most-loved breakfast spots in South Carolina, backed by over 36,000 Google reviews and a 4.7&#8209;star rating. Every morning at 6 AM, our kitchen comes alive with fresh batters, house-made sauces, and the kind of care that only comes from cooking for people you actually care about.
+      </div>
+      <div class="os__col">
+        We don't do shortcuts. No box mixes, no frozen anything, no corporate playbook. Just real ingredients, real recipes, and a crew that's proud of every single plate. From our signature buttermilk stacks to seasonal specials, every dish is hand-prepared daily. This is a breakfast restaurant where the staff knows your name, the coffee never stops pouring, and every guest is treated like family.
+      </div>
+    </div>
+    <div class="os__columns os__columns--mobile">
+      <div class="os__col">
+        National House of Pancakes has been serving Myrtle Beach's favorite breakfast since day one. Over 36,000 Google reviews and a 4.7&#8209;star rating — built on scratch-made recipes, real Southern flavors, and a crew that genuinely cares. No box mixes, no shortcuts. Just honest food and a dining room that feels like home.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     2. WHAT MAKES US DIFFERENT  (pink block)
+══════════════════════════════ -->
+<section class="wm" id="what-makes-us-different">
+  <div class="wm__inner">
+    <div class="wm__hero-zone">
+    <div class="wm__hero-wrap">
+      <h2 class="wm__headline">
+        <span class="wm__eyebrow">What makes us different</span>
+        <span class="wm__headline-full">Genuine Southern cooking, made from scratch every single morning. With the kind of pride you can taste.<span class="wm__inline-photo"><img src="https://res.cloudinary.com/dksohsy0i/image/upload/f_auto,q_auto/v1777217179/hf_20260423_203737_e9cdad94-0702-4e68-83c5-fb30a6837ba9_1_it24z4.png" alt="NHOP Myrtle Beach" loading="lazy" /></span></span><span class="wm__headline-short">Made from scratch every single morning. With the kind of pride you can taste.</span>
+      </h2>
+    </div>
+    </div>
+
+    <div class="wm__grid">
+      <div class="wm__card wm__card--0">
+        <span class="wm__card-icon"><img src="https://res.cloudinary.com/dksohsy0i/image/upload/v1782682657/Vector222_fhiqon.png" alt="" /></span>
+        <p class="wm__card-eyebrow">Our kitchen?</p>
+        <p class="wm__card-title">Scratch-made. Always.</p>
+        <p class="wm__card-body">Our pancakes, waffles, and French toast start from real ingredients. Never a box mix, never frozen. From our signature buttermilk stacks to seasonal specials, everything is hand-prepared daily in our kitchen on Kings Highway.</p>
+      </div>
+      <div class="wm__card wm__card--1">
+        <span class="wm__card-icon"><img src="https://res.cloudinary.com/dksohsy0i/image/upload/v1782682657/Vector111_imhcwo.png" alt="" /></span>
+        <p class="wm__card-eyebrow">Our roots?</p>
+        <p class="wm__card-title">Southern to the core.</p>
+        <p class="wm__card-body">We serve the kind of breakfast South Carolina is known for. Country fried steak with sawmill gravy, fluffy biscuits, grits done right, and eggs any way you like them. Hearty, honest, and full of flavor.</p>
+      </div>
+      <div class="wm__card wm__card--2">
+        <span class="wm__card-icon"><img src="https://res.cloudinary.com/dksohsy0i/image/upload/v1782674937/Vector_xsgucq.png" alt="" /></span>
+        <p class="wm__card-eyebrow">Our standards?</p>
+        <p class="wm__card-title">No shortcuts. Ever.</p>
+        <p class="wm__card-body">Every batter is mixed fresh. Every sauce is house-made. Every plate leaves the kitchen with the kind of care you'd put into cooking for your own family. Over 36,000 Google reviews back that up.</p>
+      </div>
+      <div class="wm__card wm__card--3">
+        <span class="wm__card-icon"><img src="https://res.cloudinary.com/dksohsy0i/image/upload/v1782674938/Vector6_ecpqxx.png" alt="" /></span>
+        <p class="wm__card-eyebrow">Our vibe?</p>
+        <p class="wm__card-title">Like family.</p>
+        <p class="wm__card-body">We're not a chain. We're a locally owned breakfast restaurant in Myrtle Beach where the staff knows your name, the coffee never stops pouring, and every guest is treated like family.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     3. VISIT US  (pink block)
+══════════════════════════════ -->
+<section class="vu" id="visit-us">
+  <div class="vu__inner">
+    <div class="vu__split">
+      <div class="vu__photo">
+        <img src="https://res.cloudinary.com/dksohsy0i/image/upload/f_auto,q_auto/v1782675011/28_%D1%87%D0%B5%D1%80%D0%B2._2026_%D1%80._20_11_07_lprj1e.png" alt="Breakfast at National House of Pancakes, Myrtle Beach" loading="lazy" />
+      </div>
+      <div class="vu__content">
+        <h2 class="vu__title">Your morning starts here.</h2>
+        <p class="vu__text vu__text--desktop">National House of Pancakes serves breakfast and brunch at 211 N Kings Highway, Myrtle Beach, SC 29577. Whether you're a local starting your morning or a visitor exploring the Grand Strand, walk-ins are always welcome, or book online to skip the wait.</p>
+        <p class="vu__text vu__text--desktop">We're open every day from 6 AM to 3:30 PM, right in the heart of the Grand Strand. Families, couples, solo visitors — there's a seat and a stack waiting for you. Call us at <a href="tel:+18434486149" style="color:#390219;font-weight:600;text-decoration:underline;text-underline-offset:2px">(843)&nbsp;448&#8209;6149</a> for any questions.</p>
+        <p class="vu__text vu__text--mobile">Breakfast and brunch at 211 N Kings Highway, Myrtle Beach, SC 29577. Walk-ins always welcome — or book online to skip the wait.</p>
+        <p class="vu__text vu__text--mobile">Open every day, 6 AM to 3:30 PM. Call us at <a href="tel:+18434486149" style="color:#390219;font-weight:600;text-decoration:underline;text-underline-offset:2px">(843)&nbsp;448&#8209;6149</a> for any questions.</p>
+        <div class="about-hero__cta">
+          <a href="reserve.html" class="about-hero__btn">Your table is waiting</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════
+     4. FOOTER (matching index.html)
+══════════════════════════════ -->
+  <footer class="footer" id="footer">
+
+    <!-- ---- Hours blob ---- -->
+    <div class="footer__blob">
+      <svg class="footer__blob-svg" viewBox="0 0 1440 460"
+           preserveAspectRatio="none" aria-hidden="true"
+           xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 H1440 V330
+          C1360,440 1280,440 1200,330
+          C1120,440 1040,440  960,330
+          C 880,440  800,440  720,330
+          C 640,440  560,440  480,330
+          C 400,440  320,440  240,330
+          C 160,440   80,440    0,330
+          Z" fill="#FFA5D7"/>
+      </svg>
+      <div class="footer__blob-inner container">
+        <h2 class="footer__hours-title">Opening Hours</h2>
+        <div class="footer__hours-row">
+          <div class="footer__hours-item">
+            <span class="footer__hours-label">Every day</span>
+            <p class="footer__hours-time"><b>6</b><sup>AM</sup> &ndash; <b>3:30</b><sup>PM</sup></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- Three-column info strip ---- -->
+    <div class="container footer__info">
+
+      <div class="footer__info-col">
+        <h3 class="footer__info-heading">Location</h3>
+        <p class="footer__info-address">211 N Kings Hwy<br>Myrtle Beach, SC 29577</p>
+        <a href="https://www.google.com/maps/place/national+house+of+pancakes/data=!4m2!3m1!1s0x890069ac291efdf5:0x67f7cff9881bf83c?sa=X&ved=1t:242&ictx=111"
+           target="_blank" rel="noopener" class="footer__visit-link">Visit us ↗</a>
+      </div>
+
+      <div class="footer__info-col footer__info-col--center">
+        <h3 class="footer__info-heading">About Us</h3>
+        <p class="footer__info-text">
+          Myrtle Beach's most-loved breakfast spot — hand-flipped stacks,
+          bottomless syrup, and 36 000 Google fans who always come back for seconds.
+        </p>
+        <div class="footer__socials">
+          <a href="https://www.instagram.com/national_house_of_pancakes"
+             class="footer__social-btn" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <circle cx="12" cy="12" r="4.4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a href="https://www.tiktok.com/@ilovenhop"
+             class="footer__social-btn" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.05a8.27 8.27 0 004.83 1.54V7.14a4.85 4.85 0 01-1.07-.45z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__info-col footer__info-col--right">
+        <h3 class="footer__info-heading">Contact Us</h3>
+        <div class="footer__contact-details">
+          <a href="tel:+18434486149"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="display:inline;vertical-align:-0.12em;margin-right:0.18em"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.39 19a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (843) 448-6149</a>
+          <a href="mailto:hello@houseofpancakes.net"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="display:inline;vertical-align:-0.12em;margin-right:0.18em"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg> hello@houseofpancakes.net</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ---- Legal strip ---- -->
+    <div class="container footer__bottom">
+      <span class="footer__bottom-copy">All Rights Reserved · National House of Pancakes 2026</span>
+      <span class="footer__bottom-legal">
+        <a href="#" data-legal="privacy" class="footer__bottom-link">Privacy Policy</a>
+        <a href="#" data-legal="terms" class="footer__bottom-link">Terms &amp; Conditions</a>
+      </span>
+    </div>
+
+  </footer>
+
+<script>
+/* ── Scroll-story animation ── */
+(function () {
+  const section  = document.getElementById('scroll-story');
+  if (!section) return;
+
+  const para      = document.getElementById('ss-para');
+  const keysEl    = document.getElementById('ss-keys');
+  const sskHover  = document.getElementById('ssk-hover');
+  const allWords  = [...section.querySelectorAll('.ss-w')];
+  const keyWords  = allWords.filter(w => w.classList.contains('key'));
+  const normWords = allWords.filter(w => !w.classList.contains('key'));
+  const keyItems  = [...keysEl.querySelectorAll('.ss-key')];
+  const ssEyebrow = document.getElementById('ss-eyebrow');
+  const valueDeck = document.getElementById('value-deck');
+  const cardEls   = valueDeck ? [...valueDeck.querySelectorAll('.value-card')] : [];
+  const photos    = [...section.querySelectorAll('.ss-photo')];
+  const isMobile  = () => window.innerWidth <= 860;
+
+  /* ── CTA elements (inside .values sticky section) ── */
+  const ctaWaffle = document.getElementById('ctaWaffleImg');
+  const ctaW1     = document.getElementById('ctaW1'); /* Worth  — upper-left  */
+  const ctaW2     = document.getElementById('ctaW2'); /* every  — lower-left  */
+  const ctaW3     = document.getElementById('ctaW3'); /* single — upper-right */
+  const ctaW4     = document.getElementById('ctaW4'); /* bite.  — lower-right */
+  const ctaRowA   = document.getElementById('ctaRowA'); /* mobile row 1: "Worth every" */
+  const ctaRowB   = document.getElementById('ctaRowB'); /* mobile row 2: "single bite." */
+  const ctaBtn    = document.getElementById('ctaBtn');
+  const vBtn      = document.getElementById('valuesReserveBtn');
+  const fm        = document.getElementById('flowingMenu');
+  let   ctaScaleUp = null;
+  const getCtaScale = () => {
+    if (ctaScaleUp) return ctaScaleUp;
+    const factor = isMobile() ? 0.72 : 0.55;
+    const sz = Math.min(window.innerWidth * factor, window.innerHeight * 0.68, 530);
+    ctaScaleUp = sz / (ctaWaffle ? (ctaWaffle.offsetWidth || 300) : 300);
+    return ctaScaleUp;
+  };
+
+  // keyWords[]: 0=SCRATCH 1=SOUL 2=FAMILY 3=PRIDE
+  const KEY_GROUPS = [[0],[1],[2],[3]];
+
+  // startY  = initial translateY offset (vh) — photo waits here before flying
+  // initOp  = opacity at progress=0 (photo 1 is already visible, others hidden)
+  const PHOTO_TIMING = [
+    { start: 0.00, flyEnd: 0.34, startY: 22, initOp: 0.75 }, // photo 1: visible from start
+    { start: 0.22, flyEnd: 0.78, startY: 90, initOp: 0.0  }, // photo 2: extended flyEnd so it stays visible longer
+    { start: 0.55, flyEnd: 1.00, startY: isMobile() ? 22 : 90, initOp: 0.0  }, // photo 3: mobile startY=22 matches photo 1 — peeks from bottom edge then flies up
+  ];
+
+  let wordPos = [], startPos = null, targetPos = null, cardsSpread = false;
+
+  /* ── Helpers ── */
+  function lerp3(a, b, t) {
+    return `rgb(${Math.round(a[0]+(b[0]-a[0])*t)},${Math.round(a[1]+(b[1]-a[1])*t)},${Math.round(a[2]+(b[2]-a[2])*t)})`;
+  }
+  function lerp01(v, a, b) { return Math.max(0, Math.min(1, (v - a) / (b - a))); }
+
+  const applyBg = (color) => {
+    const vo = document.querySelector('.values-outer');
+    const vs = document.querySelector('.values');
+    if (vo) vo.style.background = color;
+    if (vs) vs.style.background = color;
+    section.style.background = color;
+  };
+
+  const resetCta = () => {
+    if (ctaWaffle) { ctaWaffle.style.opacity = '0'; ctaWaffle.style.transform = 'translate(-50%, -50%) scale(0.08) rotate(-14deg)'; }
+    if (ctaW1) { ctaW1.style.opacity = '0'; ctaW1.style.transform = 'translateY(-50%) translateX(-120px)'; }
+    if (ctaW2) { ctaW2.style.opacity = '0'; ctaW2.style.transform = 'translateY(-50%) translateX(-120px)'; }
+    if (ctaW3) { ctaW3.style.opacity = '0'; ctaW3.style.transform = 'translateY(-50%) translateX(120px)'; }
+    if (ctaW4) { ctaW4.style.opacity = '0'; ctaW4.style.transform = 'translateY(-50%) translateX(120px)'; }
+    if (ctaRowA) { ctaRowA.style.opacity = '0'; ctaRowA.style.transform = 'translateY(-50%) translateX(-120px)'; }
+    if (ctaRowB) { ctaRowB.style.opacity = '0'; ctaRowB.style.transform = 'translateY(-50%) translateX(120px)'; }
+    if (ctaBtn)    { ctaBtn.style.opacity  = '0'; ctaBtn.style.transform  = 'translateX(-50%) translateY(20px)'; }
+    if (vBtn)      { vBtn.style.opacity    = '0'; vBtn.style.transform    = 'translateX(-50%) translateY(16px)'; vBtn.style.pointerEvents = 'none'; }
+  };
+
+  /* Show SCRATCH/SOUL/FAMILY/PRIDE at computed positions; offsetY scrolls them up during exit.
+     The per-frame offset is applied via transform (compositor-only) instead of `top`
+     — writing top/margin every scroll frame forces layout and made the block stutter
+     on mobile. Base coords go to top once; only the translateY changes per frame. */
+  const showWords = (offsetY) => {
+    if (!targetPos) targetPos = computeTargetPos();
+    const off = offsetY || 0;
+    keysEl.classList.add('ss-keys--fixed');
+    keysEl.style.opacity   = '1';
+    keysEl.style.top       = '0';
+    keysEl.style.bottom    = '0';
+    keysEl.style.transform = '';
+    keyItems.forEach((k, i) => {
+      k.style.position  = 'fixed';
+      k.style.left      = targetPos[i].cx + 'px';
+      k.style.top       = targetPos[i].cy + 'px';
+      k.style.transform = 'translate(-50%, -50%) translateY(' + off + 'px)';
+      k.style.fontSize  = targetPos[i].kFs + 'px';
+      k.style.opacity   = '1';
+      k.style.color     = '#390219';
+    });
+    if (ssEyebrow) {
+      ssEyebrow.style.transition = 'opacity 0.5s ease';
+      const eyebrowH   = ssEyebrow.offsetHeight || 16;
+      const eyebrowTop = targetPos[0].cy - targetPos[0].kFs / 2 - 14 - eyebrowH;
+      ssEyebrow.style.top       = eyebrowTop + 'px';
+      ssEyebrow.style.transform = 'translateX(-50%) translateY(' + off + 'px)';
+      ssEyebrow.style.opacity   = '1';
+    }
+  };
+
+  function precompute() {
+    const pt = para.getBoundingClientRect().top + window.scrollY;
+    const ph = para.offsetHeight || 1;
+    wordPos = normWords.map(w => {
+      const r = w.getBoundingClientRect();
+      return Math.max(0, Math.min(1, (r.top + window.scrollY - pt) / ph));
+    });
+  }
+
+  function groupCenter(indices) {
+    const rs = indices.map(i => keyWords[i].getBoundingClientRect());
+    const l  = Math.min(...rs.map(r => r.left));
+    const r2 = Math.max(...rs.map(r => r.right));
+    const t  = Math.min(...rs.map(r => r.top));
+    const b  = Math.max(...rs.map(r => r.bottom));
+    return { x: (l + r2) / 2, y: (t + b) / 2 };
+  }
+
+  function eio(t) { return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2; }
+
+  // Returns vertically-centred targetPos that always fits inside the viewport,
+  // accounting for the sticky nav (~70 px) and a small bottom guard.
+  function computeTargetPos() {
+    const NAV_H     = (document.getElementById('nav') || {}).offsetHeight || 70;
+    const PAD_BOT   = 24;
+    const availH    = window.innerHeight - NAV_H - PAD_BOT;
+    const kFsRaw    = parseFloat(getComputedStyle(keyItems[0]).fontSize);
+    const gapRaw    = kFsRaw * 0.18;
+    const lineHRaw  = kFsRaw + gapRaw;
+    const totalHRaw = keyItems.length * lineHRaw - gapRaw;
+    // Scale font down if block is taller than available height
+    const fit       = totalHRaw > availH ? availH / totalHRaw : 1;
+    const kFs       = kFsRaw * fit;
+    const gap       = kFs * 0.18;
+    const lineH     = kFs + gap;
+    const totalH    = keyItems.length * lineH - gap;
+    const baseY     = NAV_H + (availH - totalH) / 2;
+    // Push scaled font size onto each item so they match the layout math
+    keyItems.forEach(k => { k.style.fontSize = kFs + 'px'; });
+    return keyItems.map((k, i) => ({
+      cx : window.innerWidth / 2,
+      cy : baseY + i * lineH + kFs / 2,
+      kFs: kFs
+    }));
+  }
+
+  /* Mobile: seat the card deck from the same BASE coordinates the words use
+     (targetPos), every frame. iOS shows/hides the URL bar on scroll direction
+     change → viewport height changes → targetPos is recomputed and the words
+     shift, but the deck's one-shot position from _bcTrigger went stale — cards
+     ended up overlapping the eyebrow. Deriving both from targetPos keeps them
+     locked together no matter how the viewport resizes mid-scroll. */
+  function seatDeckMobile() {
+    if (!isMobile() || !targetPos) return;
+    const deck = document.body.querySelector('.value-deck');
+    if (!deck || deck.style.display === 'none') return;
+    const navEl  = document.getElementById('nav');
+    const navBot = navEl ? navEl.getBoundingClientRect().bottom : 0;
+    const eyeH   = ssEyebrow ? (ssEyebrow.offsetHeight || 16) : 16;
+    const eyeTopBase = targetPos[0].cy - targetPos[0].kFs / 2 - 14 - eyeH;
+    deck.style.top       = Math.round((navBot + eyeTopBase) / 2) + 'px';
+    deck.style.transform = 'translateY(-50%)';
+  }
+
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const sRect    = section.getBoundingClientRect();
+    const total    = section.offsetHeight - window.innerHeight;
+    const progress = Math.max(0, Math.min(1, -sRect.top / total));
+
+    // Scroll-story done — keep words visible while values section is in view
+    /* ══════════════════════════════════════════════
+       POST SCROLL-STORY: values display + CTA animation
+       Both happen within values-outer (190vh) as one pinned sticky section.
+    ══════════════════════════════════════════════ */
+    /* Single clean boundary at progress>=1. The old `&& sRect.bottom < vh-20`
+       left a 20px dead zone where progress was already 1 but this branch hadn't
+       engaged, so the block below hid the cards — causing a flicker/jump on
+       momentum scrolling around that point. */
+    if (progress >= 1) {
+      if (!targetPos) targetPos = computeTargetPos();
+      /* Hide the story pin (paragraph + photos). On a mid-page reload the browser
+         restores scroll position but inline styles are gone, so without this the
+         paragraph text shows through the pink values phase (pin has higher z-index
+         on mobile). Restored when scrolling back up into the story. */
+      const ssPin = section.querySelector('.ss-pin');
+      if (ssPin) ssPin.style.visibility = 'hidden';
+      const valOuter = document.querySelector('.values-outer');
+      const vRect    = valOuter ? valOuter.getBoundingClientRect() : null;
+      const vh       = window.innerHeight;
+
+      if (vRect && vRect.bottom > window.innerHeight + 10) {
+        /* ── STICKY PHASE (100vh sticky + --values-travel scroll travel) ──
+           sp 0 → VALUES_END : Sub-phase A — pink bg + words (hover strips active)
+           sp VALUES_END → 1 : Sub-phase B — bg darkens + waffle grows simultaneously
+           Travel is set via CSS --values-travel (currently 15vh). */
+        const outerH = valOuter.offsetHeight;
+        const sp     = Math.max(0, Math.min(1, (outerH - vRect.bottom) / (outerH - vh)));
+        /* Mobile gets 40% of travel for the cards/words phase.
+           Desktop stays at 12% of 40vh ≈ 38px — unchanged. */
+        /* Waffle CTA removed — pink values phase fills the whole travel, no sub-phase B */
+        const VALUES_END = 2;
+
+        if (sp < VALUES_END) {
+          /* ── SUB-PHASE A: Values visible, waffle hidden ── */
+          applyBg('#FFA5D7');
+          document.body.classList.add('cursor-zone--light');
+          cardsSpread = true; /* exit phase scrolls the block away as one static unit */
+          /* Undo any exit-phase offset when scrolling back up into phase A.
+             (Mobile transform is re-seated by seatDeckMobile below.) */
+          {
+            const bcD = document.body.querySelector('.value-deck');
+            if (bcD) { bcD.style.marginTop = ''; if (!isMobile()) bcD.style.transform = 'none'; }
+          }
+
+          /* Both desktop + mobile: keep words at their centered positions */
+          showWords(0);
+          seatDeckMobile();
+
+          /* BounceCards: fire once per entry into sub-phase A.
+             (The old sp < VALUES_END*0.5 jitter guard protected the removed waffle
+             boundary; with a short desktop section sp clamps to 1, so it must go.) */
+          if (!window._bcFired) {
+            window._bcFired = true;
+            window._bcDone  = true;
+            window._bcTrigger?.();
+          }
+
+          /* Desktop: re-align deck so cards sit slightly above word-group centre (covers PRIDE, clears button) */
+          if (!isMobile() && targetPos) {
+            const bcDeck = document.body.querySelector('.value-deck');
+            if (bcDeck && bcDeck.style.display !== 'none') {
+              const minCY = targetPos[0].cy - targetPos[0].kFs / 2;
+              const maxCY = targetPos[targetPos.length - 1].cy + targetPos[targetPos.length - 1].kFs / 2;
+              const wCY   = (minCY + maxCY) / 2;
+              /* Move cards up ~20px from word-group centre → covers PRIDE, clears button */
+              bcDeck.style.top = Math.round(wCY - 20) + 'px';
+            }
+          }
+
+          if (!isMobile()) {
+            keysEl.classList.add('ss-keys--interactive');
+            if (sskHover) {
+              sskHover.classList.add('is-active');
+              /* Size each clip to its word's row so overflow:hidden clips correctly */
+              const clips = [...sskHover.querySelectorAll('.ssk-clip')];
+              clips.forEach((clip, i) => {
+                if (!targetPos[i]) return;
+                const pad = 14;
+                clip.style.top    = (targetPos[i].cy - targetPos[i].kFs / 2 - pad) + 'px';
+                clip.style.height = (targetPos[i].kFs + pad * 2) + 'px';
+              });
+            }
+          }
+
+          /* Waffle hidden — NO opacity hint, NO offset. Ready at center. */
+          if (ctaWaffle) {
+            ctaWaffle.style.opacity   = '0';
+            ctaWaffle.style.transform = 'translate(-50%, -50%) scale(0.08) rotate(-14deg)';
+          }
+          if (ctaW1) { ctaW1.style.opacity = '0'; ctaW1.style.transform = 'translateY(-50%) translateX(-120px)'; }
+          if (ctaW2) { ctaW2.style.opacity = '0'; ctaW2.style.transform = 'translateY(-50%) translateX(-120px)'; }
+          if (ctaW3) { ctaW3.style.opacity = '0'; ctaW3.style.transform = 'translateY(-50%) translateX(120px)'; }
+          if (ctaW4) { ctaW4.style.opacity = '0'; ctaW4.style.transform = 'translateY(-50%) translateX(120px)'; }
+          if (ctaRowA) { ctaRowA.style.opacity = '0'; ctaRowA.style.transform = 'translateY(-50%) translateX(-120px)'; }
+          if (ctaRowB) { ctaRowB.style.opacity = '0'; ctaRowB.style.transform = 'translateY(-50%) translateX(120px)'; }
+          if (ctaBtn)  { ctaBtn.style.opacity  = '0'; ctaBtn.style.transform  = 'translateX(-50%) translateY(20px)'; }
+
+          /* Values Reserve button */
+          if (vBtn && targetPos) {
+            const pridePos = targetPos[3];
+            const btnTop   = pridePos.cy + pridePos.kFs / 2 + 40;
+            vBtn.style.top          = btnTop + 'px';
+            vBtn.style.opacity      = '1';
+            vBtn.style.transform    = 'translateX(-50%) translateY(0px)';
+            vBtn.style.pointerEvents = 'auto';
+            vBtn.style.zIndex       = '10001'; /* above BounceCards (9999) */
+          } else if (vBtn) {
+            vBtn.style.opacity       = '0';
+            vBtn.style.pointerEvents = 'none';
+          }
+
+        } else {
+          /* ── SUB-PHASE B: BG + waffle grow together from the first scroll pixel ── */
+          document.body.classList.remove('cursor-zone--light');
+          const scale = getCtaScale();
+
+          /* Position mobile text rows based on actual rendered waffle size — prevents
+             overlap on larger phones (Pro Max etc.) where the waffle is bigger.
+             Runs once per load/resize (dataset flag prevents re-running each frame). */
+          if (window.innerWidth <= 540 && ctaRowA && ctaRowB) {
+            const wrapA = ctaRowA.parentElement;
+            const wrapB = ctaRowB.parentElement;
+            if (wrapA && wrapB && !wrapA.dataset.rowPositioned) {
+              const waffleW  = ctaWaffle ? ctaWaffle.offsetWidth : 300;
+              const radius   = (waffleW * scale) / 2;   // half of rendered waffle diameter
+              const vh       = window.innerHeight;
+              const rowGap   = 28;                       // px clearance between text and waffle edge
+              wrapA.style.top = ((vh * 0.5 - radius - rowGap) / vh * 100).toFixed(2) + '%';
+              wrapB.style.top = ((vh * 0.5 + radius + rowGap) / vh * 100).toFixed(2) + '%';
+              wrapA.dataset.rowPositioned = '1';
+            }
+          }
+
+          /* Timing offsets for sub-phase B.
+             Mobile uses VALUES_END=0.40 → available budget = 0.60, so offsets are compressed.
+             Desktop uses VALUES_END=0.12 → budget = 0.88, original offsets fit fine. */
+          const O_BG   = isMobile() ? 0.44 : 0.55;
+          const O_TP1S = isMobile() ? 0.30 : 0.38;
+          const O_TP1E = isMobile() ? 0.42 : 0.52;
+          const O_TP2S = isMobile() ? 0.38 : 0.48;
+          const O_TP2E = isMobile() ? 0.50 : 0.62;
+          const O_BS   = isMobile() ? 0.47 : 0.60;
+          const O_BE   = isMobile() ? 0.57 : 0.72;
+
+          /* Background: pink → burgundy — starts immediately with waffle */
+          applyBg(lerp3([255,165,215], [57,2,25], lerp01(sp, VALUES_END, VALUES_END + O_BG)));
+
+          /* Rows / words: fade out fast */
+          const wordFade = 1 - lerp01(sp, VALUES_END, VALUES_END + 0.12);
+          keysEl.style.opacity = String(Math.max(0, wordFade));
+          if (ssEyebrow) ssEyebrow.style.opacity = '0';
+          if (wordFade <= 0.02) {
+            keysEl.classList.remove('ss-keys--interactive');
+            keysEl.classList.remove('ss-keys--fixed');
+            keysEl.style.pointerEvents = 'none';
+            if (sskHover) sskHover.classList.remove('is-active');
+            if (!isMobile()) {
+              keyItems.forEach(k => { k.style.position=''; k.style.zIndex=''; k.style.left=''; k.style.top=''; k.style.transform=''; k.style.fontSize=''; k.style.opacity='0'; });
+            }
+          }
+
+          /* Values Reserve button: fade out with words */
+          if (vBtn) { vBtn.style.opacity = '0'; vBtn.style.transform = 'translateX(-50%) translateY(16px)'; vBtn.style.pointerEvents = 'none'; }
+
+          /* BounceCards: hide instantly when waffle phase begins.
+             No animation — any overlap with the growing waffle looks like a glitch.
+             sp < VALUES_END * 0.5 guard on the trigger prevents jitter-based re-entry. */
+          if (window._bcDone) {
+            window._bcDone  = false;
+            window._bcFired = false;
+            if (typeof gsap !== 'undefined' && window._bcCards) {
+              gsap.killTweensOf(window._bcCards);
+            }
+            window._bcReset?.();
+          }
+
+          /* Waffle: appears immediately at opacity:1, grows from center.
+             NO offset (dy removed) — stays centered the whole time.
+             NO falling at the end — wE clamps at 1 and stays. */
+          const wE  = 1 - Math.pow(1 - lerp01(sp, VALUES_END, VALUES_END + O_BG), 3);
+          const scW = 0.08 + wE * (scale - 0.08);
+          const deg = -14 * (1 - wE); /* -14° → 0° as it grows */
+          if (ctaWaffle) {
+            ctaWaffle.style.opacity   = '1';
+            ctaWaffle.style.transform = `translate(-50%, -50%) scale(${scW.toFixed(4)}) rotate(${deg.toFixed(2)}deg)`;
+          }
+
+          const tP1 = lerp01(sp, VALUES_END + O_TP1S, VALUES_END + O_TP1E);
+          const tP2 = lerp01(sp, VALUES_END + O_TP2S, VALUES_END + O_TP2E);
+          if (window.innerWidth <= 540) {
+            /* Small mobile: centered rows slide in — "Worth every" from left, "single bite." from right */
+            if (ctaRowA) { ctaRowA.style.opacity = String(tP1); ctaRowA.style.transform = `translateY(-50%) translateX(${(1-tP1)*-120}px)`; }
+            if (ctaRowB) { ctaRowB.style.opacity = String(tP2); ctaRowB.style.transform = `translateY(-50%) translateX(${(1-tP2)*120}px)`; }
+          } else {
+            /* Desktop: position words based on actual waffle size to prevent overlap */
+            if (ctaWaffle && !window._ctaDesktopPositioned) {
+              window._ctaDesktopPositioned = true;
+              const fullRadius = (ctaWaffle.offsetWidth || 300) * scale / 2;
+              const pad  = 44; // px clearance between text and waffle edge
+              const vw   = window.innerWidth;
+              const pct  = ((vw / 2 + fullRadius + pad) / vw * 100).toFixed(2) + '%';
+              if (ctaW1) ctaW1.style.right = pct;
+              if (ctaW2) ctaW2.style.right = pct;
+              if (ctaW3) ctaW3.style.left  = pct;
+              if (ctaW4) ctaW4.style.left  = pct;
+            }
+            /* Desktop: left column (W1+W2) from left, right column (W3+W4) from right */
+            if (ctaW1) { ctaW1.style.opacity = String(tP1); ctaW1.style.transform = `translateY(-50%) translateX(${(1-tP1)*-120}px)`; }
+            if (ctaW2) { ctaW2.style.opacity = String(tP1); ctaW2.style.transform = `translateY(-50%) translateX(${(1-tP1)*-120}px)`; }
+            if (ctaW3) { ctaW3.style.opacity = String(tP2); ctaW3.style.transform = `translateY(-50%) translateX(${(1-tP2)*120}px)`; }
+            if (ctaW4) { ctaW4.style.opacity = String(tP2); ctaW4.style.transform = `translateY(-50%) translateX(${(1-tP2)*120}px)`; }
+          }
+
+          /* Button: fade in after both pairs */
+          const bP = lerp01(sp, VALUES_END + O_BS, VALUES_END + O_BE);
+          if (ctaBtn) { ctaBtn.style.opacity = String(bP); ctaBtn.style.transform = `translateX(-50%) translateY(${(1-bP)*20}px)`; }
+        }
+
+      } else if (vRect && vRect.bottom > 0) {
+        /* ── EXIT PHASE ── */
+        keysEl.classList.remove('ss-keys--interactive');
+        if (sskHover) sskHover.classList.remove('is-active');
+        /* Always pink here — even on a fast scroll-through that skipped phase A,
+           otherwise the transparent section shows the cream body bg. */
+        applyBg('#FFA5D7');
+        /* The whole pink block (words + cards + button) scrolls as one static unit —
+           words, fixed card deck and fixed button all get the same upward offset as
+           the natural scroll. Runs regardless of how we got here: also when entering
+           from BELOW (scrolling up from the footer), where flags were already reset
+           — without this the section shows as an empty pink screen. */
+        const gone = window.innerHeight + 10 - vRect.bottom;
+        if (!window._bcFired) {
+          /* Entering from the footer side: materialise the block first.
+             showWords(0) places the eyebrow at base position so _bcTrigger
+             computes the deck top without the scroll offset baked in. */
+          showWords(0);
+          window._bcFired = true; window._bcDone = true;
+          window._bcIsReentry = true; /* quick fade, not the slow elastic bounce */
+          window._bcTrigger?.();
+        }
+        cardsSpread = true;
+        showWords(-gone);
+        seatDeckMobile(); /* re-seat base position each frame (iOS URL-bar resizes) */
+        /* Per-frame offsets via transform only — top/margin writes force layout
+           every scroll frame and made the block visibly stutter on mobile. */
+        const bcDeck = document.body.querySelector('.value-deck');
+        if (bcDeck) {
+          bcDeck.style.marginTop = '';
+          bcDeck.style.transform = (isMobile() ? 'translateY(-50%) ' : '') + 'translateY(' + (-gone) + 'px)';
+        }
+        if (vBtn && targetPos) {
+          const pridePos = targetPos[3];
+          vBtn.style.top = (pridePos.cy + pridePos.kFs / 2 + 40) + 'px';
+          vBtn.style.opacity = '1';
+          vBtn.style.transform = 'translateX(-50%) translateY(' + (-gone) + 'px)';
+          vBtn.style.pointerEvents = 'none';
+        }
+
+      } else {
+        /* ── FULLY EXITED: reset everything ── */
+        document.body.classList.remove('cursor-zone--light');
+        keysEl.classList.remove('ss-keys--interactive');
+        if (sskHover) sskHover.classList.remove('is-active');
+        resetCta();
+        // Reset BounceCards so they can re-animate next time
+        if (window._bcDone || window._bcFired) { window._bcFired = false; window._bcDone = false; window._bcReset?.(true); }
+        if (ssEyebrow) {
+          ssEyebrow.style.transition = 'none';
+          ssEyebrow.style.opacity    = '0';
+          ssEyebrow.style.transform  = 'translateX(-50%)';
+          requestAnimationFrame(() => { if (ssEyebrow) ssEyebrow.style.transition = 'opacity 0.5s ease'; });
+        }
+        cardsSpread = false;
+        if (valueDeck && !isMobile()) {
+          valueDeck.classList.remove('is-spread');
+          valueDeck.style.opacity = '';
+          cardEls.forEach(c => { c.style.position = ''; c.style.transform = ''; c.style.opacity = ''; });
+        }
+        keysEl.classList.remove('ss-keys--fixed');
+        keysEl.style.opacity='0'; keysEl.style.top=''; keysEl.style.bottom=''; keysEl.style.transform='';
+        keyItems.forEach(k => { k.style.opacity='0'; k.style.position=''; k.style.zIndex=''; k.style.left=''; k.style.top=''; k.style.color=''; k.style.fontSize=''; k.style.transform=''; });
+        section.style.background = '';
+        const vo = document.querySelector('.values-outer');
+        const vs = document.querySelector('.values');
+        if (vo) vo.style.background = '';
+        if (vs) vs.style.background = '';
+        { const bcD = document.body.querySelector('.value-deck'); if (bcD) bcD.style.marginTop = ''; }
+      }
+      return;
+    }
+
+    /* Back inside the scroll-story — restore the pin hidden by the post-story branch
+       and clear the pink backgrounds painted by the values phase, otherwise the
+       values-outer overlap (margin-top:-90vh, z-index above story bg) stays pink
+       and covers the story paragraph. */
+    {
+      const ssPin = section.querySelector('.ss-pin');
+      /* Clear the pink bg immediately (separate from the pin, safe to reset now). */
+      if (section.style.background) {
+        section.style.background = '';
+        const vo = document.querySelector('.values-outer');
+        const vs = document.querySelector('.values');
+        if (vo) vo.style.background = '';
+        if (vs) vs.style.background = '';
+      }
+      /* Hide the cards with the reverse-bounce, and only reveal the paragraph pin
+         AFTER they are gone. Restoring the pin up-front (as before) made the cards
+         and the paragraph overlap for the 0.35s the scale-out was still playing. */
+      const revealPin = () => { if (ssPin) ssPin.style.visibility = ''; };
+      if ((window._bcDone || window._bcFired) && !window._bcHiding) {
+        window._bcFired = false; window._bcDone = false;
+        if (typeof gsap !== 'undefined' && window._bcCards) {
+          window._bcHiding = true;
+          gsap.killTweensOf(window._bcCards);
+          gsap.to(window._bcCards, {
+            scale: 0, stagger: 0.05, duration: 0.35, ease: 'back.in(1.4)',
+            onComplete: () => { window._bcHiding = false; window._bcReset?.(); revealPin(); }
+          });
+        } else {
+          window._bcReset?.();
+          revealPin();
+        }
+      } else if (!window._bcHiding) {
+        /* Cards already gone — just make sure the paragraph is visible. */
+        revealPin();
+      }
+    }
+
+    // ── PHOTOS: each slides from below and flies up ──
+    photos.forEach((ph, i) => {
+      const { start, flyEnd, startY, initOp } = PHOTO_TIMING[i];
+
+      if (progress < start) {
+        // Waiting: hold at startY position with initial opacity
+        ph.style.opacity   = String(initOp);
+        ph.style.transform = `translateY(${startY}vh)`;
+        return;
+      }
+
+      const lp    = Math.max(0, Math.min(1, (progress - start) / (flyEnd - start)));
+      const eased = eio(lp);
+
+      // Slide from startY → -120vh (total travel = startY + 120)
+      ph.style.transform = `translateY(${startY - eased * (startY + 120)}vh)`;
+
+      // Opacity: rise from initOp → 1 quickly, then fade out near exit
+      const fadeIn  = Math.min(1, initOp + (lp / 0.08) * (1 - initOp));
+      const fadeOut = lp > 0.80 ? Math.max(0, 1 - (lp - 0.80) / 0.20) : 1;
+      ph.style.opacity = String(Math.min(fadeIn, fadeOut));
+    });
+
+    if (progress <= 0.70) {
+      // ── PHASE 1: words fade top→bottom ──
+      const p = progress / 0.70;
+      startPos = null;
+
+      normWords.forEach((w, i) => {
+        const pos = wordPos[i] ?? 0;
+        const fs  = pos * 0.85, fe = fs + 0.15;
+        w.style.opacity = p < fs ? '1' : p > fe ? '0' : String(1 - (p - fs) / 0.15);
+      });
+      keyWords.forEach(w => { w.style.opacity = '1'; });
+      if (ssEyebrow) ssEyebrow.style.opacity = '0';
+      cardsSpread = false;
+      if (valueDeck && !isMobile()) { valueDeck.classList.remove('is-spread'); cardEls.forEach(c => { c.style.position = ''; }); }
+      keysEl.classList.remove('ss-keys--fixed');
+      keysEl.style.opacity = '0';
+      keysEl.style.top       = '';
+      keysEl.style.bottom    = '';
+      keysEl.style.transform = '';
+      keyItems.forEach(k => {
+        k.style.opacity   = '0';
+        k.style.transform = 'translate(0,0) scale(1)';
+        k.style.position  = '';
+        k.style.left      = '';
+        k.style.top       = '';
+        k.style.color     = '';
+        k.style.fontSize  = '';
+      });
+      // Reset colors
+      resetCta();
+      section.style.background = '';
+      const valO1 = document.querySelector('.values-outer');
+      const valS1 = document.querySelector('.values');
+      if (valO1) valO1.style.background = '';
+      if (valS1) valS1.style.background = '';
+      // BounceCards: hide when scrolling back through phase 1
+      if (window._bcDone || window._bcFired) { window._bcFired = false; window._bcDone = false; window._bcReset?.(true); }
+
+    } else {
+      // ── PHASE 2: key words fly from text positions to stacked center ──
+      const p = (progress - 0.70) / 0.30;
+
+      // Instantly hide yellow spans in text — ss-key items take their place visually
+      keyWords.forEach(w => { w.style.opacity = '0'; });
+      /* Paragraph words are fully faded by p=0.70, but after a mid-page reload their
+         inline opacities are gone — hide them explicitly so the text never shows
+         through the converge animation. */
+      normWords.forEach(w => { w.style.opacity = '0'; });
+
+      if (!startPos) {
+        // Capture current viewport positions of key word groups in text
+        const paraFs = parseFloat(getComputedStyle(para).fontSize);
+        startPos = KEY_GROUPS.map(g => {
+          const rs = g.map(idx => keyWords[idx].getBoundingClientRect());
+          return {
+            cx: (Math.min(...rs.map(r => r.left)) + Math.max(...rs.map(r => r.right))) / 2,
+            cy: (Math.min(...rs.map(r => r.top))  + Math.max(...rs.map(r => r.bottom))) / 2,
+            fs: paraFs
+          };
+        });
+
+        // Calculate target positions mathematically (vertically centered stack)
+        targetPos = computeTargetPos();
+      }
+
+      keysEl.classList.remove('ss-keys--interactive'); /* exit hover mode when scrolling back */
+      if (sskHover) sskHover.classList.remove('is-active');
+      keysEl.style.opacity = '1';
+      // Eyebrow + cards stay hidden during animation — only shown after words settle
+      if (ssEyebrow) ssEyebrow.style.opacity = '0';
+      // BounceCards: hide when scrolling back through phase 2 (words animating)
+      if (window._bcDone || window._bcFired) { window._bcFired = false; window._bcDone = false; window._bcReset?.(true); }
+      cardsSpread = false;
+      if (valueDeck) { valueDeck.classList.remove('is-spread'); valueDeck.style.opacity = ''; cardEls.forEach(c => { c.style.position = ''; }); }
+      resetCta();
+
+      const kFs        = parseFloat(getComputedStyle(keyItems[0]).fontSize);
+      const scaleStart = (startPos[0]?.fs || kFs) / kFs;
+
+      // Two sub-phases: 0→0.60 = movement only, 0.60→1.0 = scale + color change
+      const MOVE_END = 0.60;
+
+      // Scale progress (same for all items — simultaneous)
+      const sp     = Math.max(0, Math.min(1, (p - MOVE_END) / (1 - MOVE_END)));
+      const sEased = 1 - Math.pow(1 - sp, 3);
+
+      // ── Color transition: burgundy bg + pink words → pink bg + burgundy words ──
+      const C_BURG  = [57,  2,   25];   /* #390219 brand burgundy */
+      const C_BLUE  = [255, 165, 215];  /* #FFA5D7 brand pink */
+      const C_HONEY = [255, 165, 215];  /* #FFA5D7 — words start pink on dark bg */
+      const bgColor = lerp3(C_BURG, C_BLUE, sEased);
+      section.style.background = bgColor;
+      /* Also paint values-outer/values so their top-edge seam is invisible on mobile */
+      const _vO = document.querySelector('.values-outer');
+      const _vS = document.querySelector('.values');
+      if (_vO) _vO.style.background = bgColor;
+      if (_vS) _vS.style.background = bgColor;
+      keyItems.forEach(k => { k.style.color = lerp3(C_HONEY, C_BURG, sEased); });
+
+      keyItems.forEach((k, i) => {
+        // Movement: staggered starts, all arrive at center by MOVE_END
+        const delay   = i * 0.06;
+        const moveDur = MOVE_END - delay;
+        const mp      = p <= delay ? 0 : Math.min(1, (p - delay) / moveDur);
+        const mEased  = 1 - Math.pow(1 - mp, 3);
+
+        const cx = startPos[i].cx + mEased * (targetPos[i].cx - startPos[i].cx);
+        const cy = startPos[i].cy + mEased * (targetPos[i].cy - startPos[i].cy);
+        const sc = scaleStart + sEased * (1 - scaleStart);
+
+        k.style.position  = 'fixed';
+        k.style.zIndex    = '48'; /* below bc-cards at 9999 */
+        k.style.left      = cx + 'px';
+        k.style.top       = cy + 'px';
+        k.style.transform = `translate(-50%, -50%) scale(${sc})`;
+        k.style.opacity   = '1';
+      });
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* Debounced resize — prevents jitter from mobile virtual-keyboard resize events */
+  let _resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(_resizeTimer);
+    _resizeTimer = setTimeout(() => {
+      startPos = null; targetPos = null; ctaScaleUp = null;
+      window._ctaDesktopPositioned = false;
+      /* Reset desktop word positions to CSS defaults */
+      [ctaW1, ctaW2].forEach(el => { if (el) el.style.right = ''; });
+      [ctaW3, ctaW4].forEach(el => { if (el) el.style.left  = ''; });
+      keysEl.classList.remove('ss-keys--fixed');
+      keyItems.forEach(k => { k.style.fontSize = ''; });
+      /* Clear mobile row position cache so it recomputes after resize/rotation */
+      if (ctaRowA?.parentElement) delete ctaRowA.parentElement.dataset.rowPositioned;
+      precompute(); update();
+    }, 120);
+  });
+
+  /* Wait for fonts before first layout measurement — prevents wrong word positions
+     in production where custom fonts load async after first rAF */
+  (document.fonts ? document.fonts.ready : Promise.resolve())
+    .then(() => requestAnimationFrame(() => { precompute(); update(); }));
+
+  /* BFCache fix: when user navigates back/forward, browser restores JS state
+     with _bcFired=true — reset so BounceCards can animate again */
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      window._bcFired = false;
+      window._bcDone  = false;
+      window._bcReset?.(true);
+      startPos = null; targetPos = null; ctaScaleUp = null;
+      requestAnimationFrame(() => { precompute(); update(); });
+    }
+  });
+})();
+
+  /* value-deck spread is triggered by the scroll-story JS via .is-spread on #value-deck */
+
+  /* ── FlowingMenu hover: clips overlay each word row, strip slides inside clip, desktop only ── */
+  (() => {
+    if (typeof gsap === 'undefined') return;
+    const ssKeysEl = document.getElementById('ss-keys');
+    const hoverEl  = document.getElementById('ssk-hover');
+    if (!ssKeysEl || !hoverEl) return;
+
+    const items = [...ssKeysEl.querySelectorAll('.ss-key')];
+    const clips = [...hoverEl.querySelectorAll('.ssk-clip')];
+
+    items.forEach((item, idx) => {
+      const clip  = clips[idx];
+      const strip = clip?.querySelector('.ssk-strip');
+      if (!clip || !strip) return;
+
+      function getDir(e) {
+        const rect = clip.getBoundingClientRect();
+        return e.clientY < rect.top + rect.height / 2 ? -1 : 1;
+      }
+
+      item.addEventListener('mouseenter', e => {
+        if (window.innerWidth <= 860) return;
+        if (!ssKeysEl.classList.contains('ss-keys--interactive')) return;
+        const dir = getDir(e);
+        gsap.fromTo(strip,
+          { y: dir > 0 ? '105%' : '-105%' },
+          { y: '0%', duration: 0.52, ease: 'power3.out', overwrite: 'auto' }
+        );
+      });
+
+      item.addEventListener('mouseleave', e => {
+        if (window.innerWidth <= 860) return;
+        if (!ssKeysEl.classList.contains('ss-keys--interactive')) return;
+        const dir = getDir(e);
+        gsap.to(strip, {
+          y: dir > 0 ? '105%' : '-105%',
+          duration: 0.38,
+          ease: 'power2.in',
+          overwrite: 'auto'
+        });
+      });
+    });
+  })();
+
+  /* ── Mobile tap strips — same visual as desktop hover but touch-triggered ── */
+  (() => {
+    if (typeof gsap === 'undefined') return;
+    if (window.innerWidth > 860) return;
+    /* On very small screens innerWidth may still read 0 at parse time — guard: */
+    if (document.documentElement.clientWidth > 860) return;
+    const ssKeysEl = document.getElementById('ss-keys');
+    const hoverEl  = document.getElementById('ssk-hover');
+    if (!ssKeysEl || !hoverEl) return;
+
+    const items = [...ssKeysEl.querySelectorAll('.ss-key')];
+    const clips = [...hoverEl.querySelectorAll('.ssk-clip')];
+    let activeIdx = -1;
+    let activeStrip = null;
+
+    function closeActive(cb) {
+      if (!activeStrip) { if (cb) cb(); return; }
+      gsap.to(activeStrip, {
+        y: '105%', duration: 0.32, ease: 'power2.in', overwrite: 'auto',
+        onComplete: () => {
+          hoverEl.classList.remove('is-active');
+          activeIdx = -1; activeStrip = null;
+          if (cb) cb();
+        }
+      });
+    }
+
+    items.forEach((item, idx) => {
+      const clip  = clips[idx];
+      const strip = clip && clip.querySelector('.ssk-strip');
+      if (!clip || !strip) return;
+
+      item.addEventListener('click', () => {
+        if (window.innerWidth > 860) return;
+        /* tap same word = close */
+        if (activeIdx === idx) { closeActive(); return; }
+        /* close previous, then open new */
+        const open = () => {
+          const rect = item.getBoundingClientRect();
+          clip.style.top    = rect.top + 'px';
+          clip.style.height = rect.height + 'px';
+          hoverEl.classList.add('is-active');
+          gsap.fromTo(strip,
+            { y: '105%' },
+            { y: '0%', duration: 0.46, ease: 'power3.out', overwrite: 'auto' }
+          );
+          activeIdx = idx; activeStrip = strip;
+        };
+        if (activeStrip) closeActive(open); else open();
+      });
+    });
+
+    /* tap anywhere on the overlay (outside a word) = close */
+    hoverEl.addEventListener('click', () => {
+      if (window.innerWidth > 860) return;
+      closeActive();
+    });
+
+    /* re-check on resize in case user rotates device */
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 860) closeActive();
+    }, { passive: true });
+  })();
+
+  /* ── Nav sticky fix ── */
+  const nav = document.getElementById('nav');
+  function forceSticky() {
+    if (nav && !nav.classList.contains('menu-is-open')) {
+      nav.style.setProperty('position', 'sticky', 'important');
+      nav.style.setProperty('top', '0', 'important');
+      nav.classList.add('nav--scrolled');
+    }
+  }
+  forceSticky();
+  window.addEventListener('scroll', forceSticky, { passive: true });
+</script>
+
+<!-- ── Reserve Modal ── -->
+<div class="nhop-reserve-modal" id="nhopReserveModal" role="dialog" aria-modal="true" aria-label="Reserve your table">
+  <div class="nhop-reserve-modal__inner">
+    <button class="nhop-reserve-modal__close" id="nhopModalClose" aria-label="Close">✕</button>
+    <div class="reserve__card">
+      <div class="reserve__form-side">
+        <h2 class="reserve__title">Reserve Your Table</h2>
+        <form class="reserve__form" id="reserveForm" novalidate>
+          <div class="reserve__progress" aria-hidden="true">
+            <span class="reserve__prog-dot is-active" data-step="1">1</span>
+            <span class="reserve__prog-line"></span>
+            <span class="reserve__prog-dot" data-step="2">2</span>
+            <span class="reserve__prog-line"></span>
+            <span class="reserve__prog-dot" data-step="3">3</span>
+            <span class="reserve__prog-line"></span>
+            <span class="reserve__prog-dot" data-step="4">4</span>
+          </div>
+          <div class="reserve__scene is-visible" data-scene="1">
+            <p class="reserve__hint">Let's get your booth ready</p>
+            <h3 class="reserve__q">What's your name?</h3>
+            <div class="name-field">
+              <input class="name-input" id="r-name" type="text" placeholder="Your name…" autocomplete="name" required />
+              <div class="name-underline"></div>
+              <svg class="name-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/>
+              </svg>
+            </div>
+            <div class="reserve__nav"><span class="reserve__nav-spacer"></span><button type="button" class="btn" data-next>Next →</button></div>
+          </div>
+          <div class="reserve__scene" data-scene="2">
+            <p class="reserve__hint">When's the feast?</p>
+            <h3 class="reserve__q">Pick your day</h3>
+            <div class="date-picker">
+              <div class="date-picker__day-wrap">
+                <div class="date-picker__row" data-picker="day"></div>
+                <button type="button" class="cal-btn" aria-label="Pick a different date">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <input type="date" id="calPicker" tabindex="-1" aria-hidden="true" />
+                </button>
+              </div>
+              <div class="date-picker__row" data-picker="time" style="display:none">
+                <button type="button" class="chip" data-time="08:00">8 AM</button>
+                <button type="button" class="chip" data-time="09:00">9 AM</button>
+                <button type="button" class="chip" data-time="10:00">10 AM</button>
+                <button type="button" class="chip" data-time="11:00">11 AM</button>
+                <button type="button" class="chip" data-time="12:00">12 PM</button>
+                <button type="button" class="chip" data-time="13:00">1 PM</button>
+                <button type="button" class="chip" data-time="14:00">2 PM</button>
+              </div>
+            </div>
+            <div class="reserve__nav"><button type="button" class="btn btn--ghost" data-prev>← Back</button><button type="button" class="btn" data-next>Next →</button></div>
+          </div>
+          <div class="reserve__scene" data-scene="3">
+            <p class="reserve__hint">The more, the merrier</p>
+            <h3 class="reserve__q">How many guests?</h3>
+            <div class="party-table" data-party-table></div>
+            <div class="party-controls">
+              <button type="button" class="party-btn" data-guests-change="-1">−</button>
+              <span class="party-display"><span class="party-count" data-party-count>2</span><span> guests</span></span>
+              <button type="button" class="party-btn" data-guests-change="+1">+</button>
+            </div>
+            <div class="reserve__nav"><button type="button" class="btn btn--ghost" data-prev>← Back</button><button type="button" class="btn" data-next>Next →</button></div>
+          </div>
+          <div class="reserve__scene" data-scene="4">
+            <p class="reserve__hint">Last step — we'll text your confirmation</p>
+            <h3 class="reserve__q">Your phone?</h3>
+            <div class="phone-display"><span class="phone-prefix">+1</span><span class="phone-number" data-phone-display>_ _ _–_ _ _ _</span></div>
+            <div class="reserve__nav"><button type="button" class="btn btn--ghost" data-prev>← Back</button><button type="submit" class="btn">Book my table →</button></div>
+          </div>
+          <div class="reserve__scene reserve__scene--done" data-scene="done">
+            <div class="reserve__confirm-card">
+              <span class="reserve__card-label">You're booked!</span>
+              <p class="reserve__card-name" data-confirm="name"></p>
+              <p class="reserve__card-meta" data-confirm="meta"></p>
+            </div>
+            <p class="reserve__done-copy">See you soon! We'll confirm by text.</p>
+            <button type="button" class="btn btn--ghost" data-restart>New reservation →</button>
+          </div>
+        </form>
+      </div>
+      <div class="reserve__photo-side">
+        <img src="https://res.cloudinary.com/dksohsy0i/image/upload/v1777507506/hf_20260430_000351_860f83cf-3445-4155-beb2-ca1d84cfa9e8_qcy6ub.png" alt="NHOP guests enjoying their meal" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./scripts/legal-content.js"></script>
+<script src="./scripts/main.js" defer></script>
+<script src="./scripts/reserve.js" defer></script>
+<script>
+(function(){
+  var modal = document.getElementById('nhopReserveModal');
+  document.getElementById('nhopModalClose').addEventListener('click', function(){ modal.classList.remove('is-open'); document.body.style.overflow=''; });
+  modal.addEventListener('click', function(e){ if(e.target===modal){ modal.classList.remove('is-open'); document.body.style.overflow=''; }});
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ modal.classList.remove('is-open'); document.body.style.overflow=''; }});
+  // reserve links now scroll to #reserve section
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   BOUNCE CARDS — vanilla JS port of React Bits BounceCards
+   Triggered by scroll handler (via window._bcTrigger) after
+   words enlarge. Cards float as position:fixed over the words.
+   Works on both desktop and mobile.
+═══════════════════════════════════════════════════════════════ */
+(() => {
+  if (typeof gsap === 'undefined') return;
+  const deck = document.getElementById('value-deck');
+  if (!deck) return;
+
+  const cards = Array.from(deck.querySelectorAll('.bc-card'));
+  if (!cards.length) return;
+
+  let finalStates = [];
+
+  /* Compute layout values based on current viewport width */
+  function applyLayout() {
+    const mob = window.innerWidth <= 860;
+    /* card width mirrors CSS: desktop = clamp(155,13vw,205), mobile = clamp(85,22vw,105) */
+    const cardW = mob
+      ? Math.max(85, Math.min(105, window.innerWidth * 0.22))
+      : Math.max(155, Math.min(205, window.innerWidth * 0.13));
+    const hw = cardW / 2;
+    /* spread = half-distance between outermost card x-centres */
+    const spread = mob
+      ? Math.max(90, Math.min(112, window.innerWidth * 0.26))
+      : 175;
+
+    finalStates = [
+      { rotation:  8, x: -spread },
+      { rotation: -4, x: Math.round(-spread * 0.33) },
+      { rotation:  5, x: Math.round( spread * 0.33) },
+      { rotation: -7, x:  spread },
+    ];
+
+    /* Horizontal: visual centre of group = avg x + hw → subtract so cards are centred */
+    const groupOffset = (finalStates.reduce((s, f) => s + f.x, 0) / finalStates.length) + hw;
+    deck.style.left = `calc(50% - ${Math.round(groupOffset)}px)`;
+
+    /* Expose card half-size for vertical centering in _bcTrigger (cards are square) */
+    window._bcCardHW = hw;
+
+    /* re-seat cards only when hidden (no jump during live animation) */
+    if (deck.style.display === 'none') {
+      cards.forEach((card, i) => {
+        gsap.set(card, { scale: 0, rotation: finalStates[i].rotation, x: finalStates[i].x, transformOrigin: 'center center' });
+      });
+    }
+  }
+
+  /* Expose cards array so scroll handler can animate them out smoothly */
+  window._bcCards = cards;
+
+  /* Move deck to <body> so it's in the root stacking context — no parent z-index trap */
+  document.body.appendChild(deck);
+
+  Object.assign(deck.style, {
+    position:      'fixed',
+    top:           '50%',
+    left:          '50%',          /* overridden by applyLayout() immediately below */
+    transform:     'translateY(-50%)', /* only vertical centering; horizontal handled by left */
+    width:         '0',
+    height:        '0',
+    zIndex:        '9999',
+    display:       'none',
+    pointerEvents: 'none',
+  });
+
+  applyLayout();
+  window.addEventListener('resize', () => { if (deck.style.display === 'none') applyLayout(); }, { passive: true });
+
+  /* ── Public API called by scroll handler ── */
+  window._bcDone      = false;
+  window._bcFired     = false;
+  window._bcIsReentry = false;
+
+  window._bcTrigger = function () {
+    /* If a scale-out hide is mid-flight, cancel it — its tween is killed below */
+    window._bcHiding = false;
+    applyLayout(); /* ensure positions match current viewport */
+    const mob = window.innerWidth <= 860;
+    if (mob) {
+      /* Mobile: centre cards in the gap between nav and eyebrow text */
+      const eyebrow = document.querySelector('.ss-eyebrow');
+      const nav     = document.getElementById('nav');
+      const navBot  = nav     ? nav.getBoundingClientRect().bottom     : 0;
+      const eyeTop  = eyebrow ? eyebrow.getBoundingClientRect().top    : window.innerHeight * 0.4;
+      deck.style.top       = Math.round((navBot + eyeTop) / 2) + 'px';
+      deck.style.transform = 'translateY(-50%)';
+    } else {
+      /* Desktop: align vertically with the word group centre */
+      const keyEls = [...document.querySelectorAll('.ss-key')];
+      if (keyEls.length) {
+        const tops = keyEls.map(k => k.getBoundingClientRect().top).filter(t => t > 0 && t < window.innerHeight);
+        const bots = keyEls.map(k => k.getBoundingClientRect().bottom).filter(b => b > 0 && b < window.innerHeight);
+        if (tops.length && bots.length) {
+          /* wordCY - cardHW: cards are square, top edge at deck.top,
+             so deck.top = wordCY - halfHeight centres them on the words */
+          const wordCY = (Math.min(...tops) + Math.max(...bots)) / 2;
+          const halfH  = window._bcCardHW || 83; /* fallback 83px */
+          deck.style.top       = Math.round(wordCY - halfH) + 'px';
+          deck.style.transform = 'none'; /* horizontal centred via left; no translateY needed */
+        }
+      }
+    }
+    deck.style.display = 'block';
+    deck.style.pointerEvents = 'auto';
+    gsap.killTweensOf(cards);
+    /* Re-entry (scroll-back): skip the elastic bounce — a fast fade-in feels
+       connected to scroll speed and avoids the "hanging" 1.5s animation. */
+    if (window._bcIsReentry) {
+      window._bcIsReentry = false;
+      gsap.to(cards, { scale: 1, stagger: 0.07, ease: 'back.out(1.4)', duration: 0.6 });
+    } else {
+      gsap.to(cards, {
+        scale:    1,
+        stagger:  0.10,
+        ease:     'elastic.out(1, 0.5)',
+        delay:    0.05,
+        duration: 1.5,
+      });
+    }
+  };
+
+  window._bcReset = function (skipReentryFlag) {
+    gsap.killTweensOf(cards);
+    cards.forEach((c, i) => {
+      gsap.set(c, { scale: 0, rotation: finalStates[i].rotation, x: finalStates[i].x });
+    });
+    deck.style.display = 'none';
+    deck.style.pointerEvents = 'none';
+    /* Mark next trigger as a re-entry so it skips the slow elastic animation.
+       Pass skipReentryFlag=true only when resetting from a full page scroll-past
+       (phase 0/1) where the user has truly left the section. */
+    if (!skipReentryFlag) window._bcIsReentry = true;
+  };
+
+  /* ── Hover: flatten hovered card, push siblings (desktop only) ── */
+  cards.forEach((card, hoveredIdx) => {
+    card.addEventListener('mouseenter', () => {
+      if (window.innerWidth <= 860) return;
+      cards.forEach((c, i) => {
+        gsap.killTweensOf(c);
+        if (i === hoveredIdx) {
+          gsap.to(c, { rotation: 0, scale: 1.07, duration: 0.4, ease: 'back.out(1.4)', overwrite: 'auto' });
+        } else {
+          const pushX = finalStates[i].x + (i < hoveredIdx ? -155 : 155);
+          gsap.to(c, { x: pushX, duration: 0.4, ease: 'back.out(1.4)', delay: Math.abs(hoveredIdx - i) * 0.05, overwrite: 'auto' });
+        }
+      });
+    });
+
+    card.addEventListener('mouseleave', () => {
+      if (window.innerWidth <= 860) return;
+      cards.forEach((c, i) => {
+        gsap.killTweensOf(c);
+        gsap.to(c, { x: finalStates[i].x, rotation: finalStates[i].rotation, scale: 1, duration: 0.4, ease: 'back.out(1.4)', overwrite: 'auto' });
+      });
+    });
+  });
+})();
+</script>
+
+<!-- ══ LEGAL MODAL ══ -->
+<div id="legal-modal" class="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
+  <div class="legal-modal__overlay"></div>
+  <div class="legal-modal__panel">
+    <div class="legal-modal__header">
+      <h2 class="legal-modal__title" id="legal-modal-title"></h2>
+      <button class="legal-modal__close" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="legal-modal__body" id="legal-modal-body"></div>
+  </div>
+</div>
+
+<script>
+/* ── Nav button colour: cream on dark sections, burgundy on cream sections ── */
+(function () {
+  var nav = document.getElementById('nav');
+  if (!nav) return;
+  var darkSections = document.querySelectorAll('.os, .footer__info');
+  if (!darkSections.length) return;
+  function update() {
+    var navH = nav.offsetHeight || 60;
+    var onDark = Array.from(darkSections).some(function (s) {
+      var r = s.getBoundingClientRect();
+      return r.top < navH && r.bottom > navH;
+    });
+    nav.classList.toggle('nav--on-dark', onDark);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
+})();
+
+/* ---------- WM Cards BounceCards animation ---------- */
+(() => {
+  if (typeof gsap === 'undefined') return;
+  const grid = document.querySelector('.wm__grid');
+  const cards = document.querySelectorAll('.wm__card');
+  if (!grid || !cards.length || window.innerWidth < 641) return;
+
+  const transforms = [
+    'rotate(-4deg) translate(-280px)',
+    'rotate(2deg) translate(-95px)',
+    'rotate(-2deg) translate(95px)',
+    'rotate(4deg) translate(280px)'
+  ];
+
+  cards.forEach((c, i) => { c.style.transform = transforms[i]; });
+  gsap.set(cards, { scale: 0 });
+
+  var animated = false;
+
+  function pushSiblings(hoveredIdx) {
+    cards.forEach((c, i) => {
+      gsap.killTweensOf(c);
+      if (i === hoveredIdx) {
+        var noRot = transforms[i].replace(/rotate\([^)]*\)/, 'rotate(0deg)');
+        gsap.to(c, { transform: noRot, scale: 1.05, duration: 0.4, ease: 'back.out(1.4)', overwrite: 'auto' });
+      } else {
+        var offset = i < hoveredIdx ? -50 : 50;
+        var base = transforms[i];
+        var match = base.match(/translate\(([-0-9.]+)px\)/);
+        var curX = match ? parseFloat(match[1]) : 0;
+        var pushed = base.replace(/translate\([^)]*\)/, 'translate(' + (curX + offset) + 'px)');
+        gsap.to(c, { transform: pushed, duration: 0.4, ease: 'back.out(1.4)', delay: Math.abs(hoveredIdx - i) * 0.05, overwrite: 'auto' });
+      }
+    });
+  }
+
+  function resetSiblings() {
+    cards.forEach((c, i) => {
+      gsap.killTweensOf(c);
+      gsap.to(c, { transform: transforms[i], scale: 1, duration: 0.4, ease: 'back.out(1.4)', overwrite: 'auto' });
+    });
+  }
+
+  cards.forEach((c, i) => {
+    c.addEventListener('mouseenter', () => pushSiblings(i));
+    c.addEventListener('mouseleave', resetSiblings);
+  });
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting && !animated) {
+        animated = true;
+        gsap.to(cards, {
+          scale: 1,
+          stagger: 0.08,
+          ease: 'elastic.out(1, 0.5)',
+          delay: 0.3,
+          duration: 0.8
+        });
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.2 });
+  observer.observe(grid);
+})();
+
+/* ── Mobile WM: sticky heading below nav + card stack offsets via CSS vars ── */
+(function() {
+  var mq = window.matchMedia('(max-width: 640px)');
+  function initWmSticky() {
+    var section = document.getElementById('what-makes-us-different');
+    var nav  = document.getElementById('nav');
+    var hero = section && section.querySelector('.wm__hero-wrap');
+    if (!section || !hero) return;
+    var cards = section.querySelectorAll('.wm__card');
+    var grid = section.querySelector('.wm__grid');
+    var zone = section.querySelector('.wm__hero-zone');
+    if (!mq.matches) {
+      section.style.removeProperty('--wm-head-top');
+      section.style.removeProperty('--wm-card-base');
+      hero.style.marginBottom = '';
+      if (zone) zone.style.height = '';
+      if (grid) grid.style.marginTop = '';
+      cards.forEach(function(c) { c.style.minHeight = ''; c.style.marginBottom = ''; c.style.marginTop = ''; });
+      return;
+    }
+    /* clear previous inline tuning before measuring natural sizes */
+    hero.style.marginBottom = '';
+    if (zone) zone.style.height = '';
+    if (grid) grid.style.marginTop = '';
+    cards.forEach(function(c) { c.style.minHeight = ''; c.style.marginBottom = ''; c.style.marginTop = ''; });
+    var navBottom = 80;
+    if (nav) {
+      var rect = nav.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.bottom < 200) navBottom = rect.bottom;
+    }
+    var headTop = Math.round(navBottom + 16);
+    var heroMB = parseFloat(getComputedStyle(hero).marginBottom) || 24;
+    section.style.setProperty('--wm-head-top', headTop + 'px');
+    section.style.setProperty('--wm-card-base', Math.round(headTop + hero.offsetHeight + heroMB) + 'px');
+    /* Sync every sticky element's release point to the moment card 4 settles:
+       a sticky element releases when the container's content bottom reaches
+       the element's margin-box bottom, so margin-bottom is tuned per element.
+       After the stack completes, heading + all 4 cards return to normal flow
+       together and the whole section scrolls away like static content. */
+    var STEP = 55;
+    var GAP = 48; /* visible gap between resting cards */
+    var baseVal = headTop + hero.offsetHeight + heroMB;
+    var heights = [];
+    cards.forEach(function(c) { heights.push(c.offsetHeight); });
+    var last = cards.length - 1;
+    /* grid content bottom (viewport) at the settle moment */
+    var settleBottom = baseVal + STEP * last + heights[last] + 16;
+    /* margin-bottom sets each card's sticky release point (all equal to the
+       settle moment); negative margin-top on the next card pulls it back up
+       so the visible resting gap between cards stays at GAP */
+    var prevM = 0;
+    cards.forEach(function(c, i) {
+      var m = settleBottom - (baseVal + STEP * i) - heights[i];
+      c.style.marginBottom = m + 'px';
+      if (i > 0) c.style.marginTop = (-(prevM - GAP)) + 'px';
+      prevM = m;
+    });
+    /* Extend the heading's sticky range with a static transparent wrapper
+       (a big sticky box overlays the cards on the iOS compositor, so the
+       spacer must NOT be part of the sticky element itself) and pull the
+       grid back up, so card 1 sits right below the heading from the start.
+       The zone bottom must pass the stuck heading exactly at the settle
+       moment: zoneBottom = gridTop + pad, so
+       pad = gridHeight + headTop + heroH + heroMB - settleBottom. */
+    var gridH = grid ? grid.offsetHeight : 0;
+    var pad = Math.max(0, gridH + headTop + hero.offsetHeight + heroMB - settleBottom);
+    if (zone) zone.style.height = (hero.offsetHeight + heroMB + pad) + 'px';
+    if (grid) grid.style.marginTop = (-pad) + 'px';
+  }
+  initWmSticky();
+  window.addEventListener('resize', initWmSticky, { passive: true });
+  window.addEventListener('load', initWmSticky);
+})();
+
+</script>
+</body>
+</html>
